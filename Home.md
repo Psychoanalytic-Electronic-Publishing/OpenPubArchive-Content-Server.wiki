@@ -1,4 +1,4 @@
-# **Welcome to the OpenPubArchive software (OPAS) wiki!**
+# **Welcome to the Open-Pub-Archive Software (OPAS) wiki!**
 
 Software for online publishing of journal archives - Open Publications Archive Software (OPAS, working Acronym for project)
 
