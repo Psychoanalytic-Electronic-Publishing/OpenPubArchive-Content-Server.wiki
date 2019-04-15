@@ -10,7 +10,7 @@ The project plan is to build a server, written in Python and based on the Apache
 
 The server will permit the upload of documents in XML and text-based PDF formats, as a core. Uploads will be via FTP, with a web interface to start ingestion. The FTP target site will ingest documents organized in file trees by copyright restrictions: Archive, Current, and Free, as PEP's existing system does. These file trees correspond to predefined embargo periods for the content, where Current documents may be time embargoed so that the full content may not be displayable to end users until the embargo period ends. Moving documents from one file tree to another is a simple way to manipulate the embargo, but it may also optionally be done and supported by metadata tagging embargo dates.
 
-![alt text](https://github.com/nrshapiro/openpubarchive/blob/master/PEP-Web%202020%20System%20Diagram.jpg "System architecture overview")
+![alt text](https://github.com/nrshapiro/openpubarchive/blob/master/images/PEP-Web%202020%20System%20Diagram.jpg "System architecture overview")
 
 A "OPAS Admin" web page will be used to initiate ingestion, and will provide live progress indications. The FTP target site will maintain the current documents uploaded, and thus the system can be updated and additional documents uploaded by adding to the file trees. All XML files must be valid per the designated DTD, or errors will be logged. The error status and log file shall be accessible via the admin page.
 
