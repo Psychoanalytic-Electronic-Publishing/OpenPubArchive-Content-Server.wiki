@@ -1,8 +1,8 @@
-While the platform is meant to be set up to be generalized for any journal XML document definitions (e.g, JATS), we will start with a single case, the PEP-Web XML DTD format for articles (we break up everything into articles).  
+While the platform is meant to be set up to be generalized for any journal XML document definitions (e.g, JATS), we will start focused on a single case, the PEP-Web XML DTD format for articles (we break up everything into articles).  
 
 The current DTD for that is here: http://peparchive.org/pepa1dtd/pepkbd3.dtd
 
-A large part of Phase I is to develop a means to import our documents based on this DTD into Solr, and develop the Solr schema that allows us to do field specific and document global searching.  Note that PEP has posted a requirements document which describes PEP's specific needs in the full system here: 
+A large part of Phase I is to develop a means to import our documents based on this DTD into Solr, and develop the Solr schema that allows us to do field specific and document global searching.  Note that PEP has posted a brief requirements document which describes PEP's specific needs in the full system which led to this open source project [here](https://docs.google.com/document/d/1iZic7Y20SSy4puE7VuqRsG8fK_OsxP7ECfXEOEp60A4/edit#heading=h.dccim5ftz5uz). 
 
 To help quickly understand the PEP fields we use for searching, we have developed a list/inventory of specific fields we currently search (and ones we see as important for this system that we don't currently search).
 
