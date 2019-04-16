@@ -2,7 +2,7 @@ While the platform is meant to be set up to be generalized for any journal XML d
 
 The current DTD for that is here: http://peparchive.org/pepa1dtd/pepkbd3.dtd
 
-A large part of Phase I is to develop a means to import our documents based on this DTD into Solr, and develop the Solr schema that allows us to do field specific and document global searching.  Note that PEP has posted a brief requirements document which describes PEP's specific needs in the full system which led to this open source project [here](https://docs.google.com/document/d/1iZic7Y20SSy4puE7VuqRsG8fK_OsxP7ECfXEOEp60A4/edit#heading=h.dccim5ftz5uz). 
+A large part of Phase I is to develop a means to import our documents based on this DTD into Solr, and develop the Solr schema that allows us to do field specific and document global searching.  Note that PEP has posted a brief requirements document which describes PEP's specific needs in the full system which led to this open source project [here](https://docs.google.com/document/d/1iZic7Y20SSy4puE7VuqRsG8fK_OsxP7ECfXEOEp60A4/edit#heading=h.dccim5ftz5uz).  The current PEP API and PEP-Web should also be considered in the final design of the schema for data and search requirements, since they illustrates a significant (though not total) what PEP needs to search and request in return.
 
 To help quickly understand the PEP fields we use for searching, we have developed a list/inventory of specific fields we currently search (and ones we see as important for this system that we don't currently search).
 
@@ -22,6 +22,9 @@ Volume (artvol in the DTD, or range type search. Wildcards should be also accept
 Issue (artiss in the DTD, , or range type search. Wildcards should be also accepted since the number can have a suffix)
 Word search, phrase search, proximity search in the following area of the document (each of the preceding should allow wildcards):
     * Whole article
+    * Qualified Divisions of an article (like JATs, we have a Section concept (our tag is unit and to a lesser extent grp).  
+       - Attributes and following tags control context of these sections, for example, units (sections) can have a title (h1 that follows) and authors (aut following h1)
+       - units can be nested articles, e.g., in a letters to the editor or reviews article
     * within a paragraph (p)
     * within tags dreams, poem, dialog
       - also within those, ability to search the source, i.e., tag src
@@ -54,3 +57,4 @@ Note that some of these won't be seen by the end user, but are useful in clients
 
 Implied in this is that we will be able to query by boolean combinations of fields.
 
+Planning for return data based on DTD fielding and return by logical sections (fields and also larger sectioning like Unit must be taken into account in the schema and indexing design, as well as accurately identifying terms and phrases which matched the query (and only terms that actually matched the criteria should be included).
