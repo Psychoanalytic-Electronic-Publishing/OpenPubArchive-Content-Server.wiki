@@ -1,10 +1,17 @@
 In other areas of the Wiki, I describe the project phases in general terms.  The purpose of the phases is to divide the project into smaller chunks which will allow us to:
 1) distribute the effort and 
-2) make sure we have made the right technology and development resources.
+2) make sure we have made the right technology and development resource choices.  
 
 ### Phase I
-Phase I was designed as a simple setup phase of the core technology on the server side.
+Phase I was designed as a simple setup phase of the core technology on the server side.  
 
+#### Phase I Goals 
+* Allow us to:
+    * upload and index our XML and PDF data in Solr
+    * test Solr full text retrieval based on the schema for index and stored fields, as well as full documents, which may, for example, be indexed but not stored. 
+    * Make performance decisions, for example, whether to convert to HTML before indexing, or to index XML and dynamically convert to HTML on retrieval (potentially offering a choice of return format)
+
+#### Phase I Deliverables and Activities:
 1. Setup of AWS, potentially using Docker or similar to allow us (and as part of the open source theme) to port/replicate 
 2. Setup of Solr, designed with considerations in terms of data retrieval for our functional requirements which are summarized in this short document: 
     https://docs.google.com/document/d/1iZic7Y20SSy4puE7VuqRsG8fK_OsxP7ECfXEOEp60A4/edit#heading=h.dccim5ftz5uz
@@ -20,4 +27,21 @@ Phase I was designed as a simple setup phase of the core technology on the serve
     * A means to test retrieval of the loaded documents, potentially part of our API, if necessary, so that we can test not only documents/fields stored in Solr but anything that's just indexed and not stored.  Note that if the design includes data that's not stored, except for PDFs, we need hit highlighting.
     * considerations and potential documentation in terms of data retrieval for our functional requirements which are summarized in this short document: 
     https://docs.google.com/document/d/1iZic7Y20SSy4puE7VuqRsG8fK_OsxP7ECfXEOEp60A4/edit#heading=h.dccim5ftz5uz
+
+### Phase II
+Phase II could have been integrated with Phase I as both parts are essential for a useful server.  However, it was separated just to minimalize the effort required in Phase I to allow us to test the technology choices.
+
+The key part of Phase II is to add an API (on top of Solr API) that we use to more simply write clients.  The model for this is the current PEP API.
+
+We will develop new clients in Phase III
+
+#### Phase II Goals
+Phase II will allow us to: 
+* Build the server into something ready for use, given clients
+* More fully test retrieval assumptions and design
+* Add additional security requirements into the server (e.g., OpenAthens)
+
+#### Phase II Deliverables
+* Implementation of a high level API for accessing the server
+* Addition of access/security protocols needed for library and institutional access, e.g., OpenAthens
 
