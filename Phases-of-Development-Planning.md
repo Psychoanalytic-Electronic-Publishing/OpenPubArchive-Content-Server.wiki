@@ -45,3 +45,23 @@ Phase II will allow us to:
 * Implementation of a high level API for accessing the server
 * Addition of access/security protocols needed for library and institutional access, e.g., OpenAthens
 
+### Phase III
+#### Phase III Goals
+Phase III will allow us to: 
+* Build new user web apps and mobile app interfaces (clients) 
+* For the sponsor, PEP, build a replacement for PEP-Web (and if necessary, PEP-Easy)
+    * better, modern interface
+    * responsive
+* Refine and implement enhanced features (if necessary) to the server, the API, and the security models
+
+#### Phase III Deliverables
+* PEP-Web 2020 Client (web app)
+* Enhancements to the server and API
+
+### Phase IV
+* Clean up, finalize, project documentation and open source launch
+* Invite and encourage more participation
+
+
+
+
