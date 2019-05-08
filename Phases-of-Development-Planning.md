@@ -1,9 +1,9 @@
 In other areas of the Wiki, I describe the project phases in general terms.  The purpose of the phases is to divide the project into smaller chunks which will allow us to:
-1) distribute the effort and 
+1) distribute the effort
 2) make sure we have made the right technology and development resource choices.  
 
 ### Phase I
-Phase I was designed as a simple setup phase of the core technology on the server side.  
+Phase I was designed as a simple setup phase of the core technology on the server side.  It's designed to be lightweight because it is also a feasibility test of the identified set of software choices; this phase may be repeated with different choices if it is determined that the selected components were not sufficient after this small setup/test.  Minor adjustments to choices may also be made dynamically in this phase (for example, switching engines to ElasticSearch rather than Solr).
 
 #### Phase I Goals 
 * Allow us to:
