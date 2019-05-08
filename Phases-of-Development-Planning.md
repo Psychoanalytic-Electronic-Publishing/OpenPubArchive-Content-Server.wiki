@@ -24,9 +24,12 @@ Phase I was designed as a simple setup phase of the core technology on the serve
         * Alternatively, a button on a web page with some progress/completion....
         * Also, of course, access to the Solr admin pages.  
     In other words, we don't mean to replicate functionality in the Solr admin pages; but we want the admin workflow streamlined and easy, so that can be a consideration and discussion in the administrative design, much of which can be enhanced in later phases.
-    * A means to test retrieval of the loaded documents, potentially part of our API, if necessary, so that we can test not only documents/fields stored in Solr but anything that's just indexed and not stored.  Note that if the design includes data that's not stored, except for PDFs, we need hit highlighting.
+    * A means to test retrieval of the loaded documents, potentially part of our API, if necessary, so that we can test not only documents/fields stored in Solr but anything that's just indexed and not stored.  Note that if the design includes data that's not stored, except for PDFs, we need hit highlighting.  This could be implemented by adapting a single REST endpoint from the current PEP API.
     * considerations and potential documentation in terms of data retrieval for our functional requirements which are summarized in this short document: 
     https://docs.google.com/document/d/1iZic7Y20SSy4puE7VuqRsG8fK_OsxP7ECfXEOEp60A4/edit#heading=h.dccim5ftz5uz
+
+#### Timing
+Phase I should take around 3-4 weeks of development time.  However, it may require more as we encounter hurdles, or if there are technology switches within.
 
 ### Phase II
 Phase II could have been integrated with Phase I as both parts are essential for a useful server.  However, it was separated just to minimalize the effort required in Phase I to allow us to test the technology choices.
@@ -37,31 +40,50 @@ We will develop new clients in Phase III
 
 #### Phase II Goals
 Phase II will allow us to: 
+* Build the infrastructure for new user web apps and mobile app interfaces (clients) 
 * Build the server into something ready for use, given clients
-* More fully test retrieval assumptions and design
-* Add additional security requirements into the server (e.g., OpenAthens)
+* More fully test that the retrieval assumptions and design meets requirements
+* Add security layers and interfaces
 
 #### Phase II Deliverables
-* Implementation of a high level API for accessing the server
+* Implementation of a high level API for accessing the server (including both end-user and possibly admin)
 * Addition of access/security protocols needed for library and institutional access, e.g., OpenAthens
+* Develop SecurityCenter either standalone system or through API
+* Prototype client(s) for demonstration and testing
+
+#### Timing
+* Phase II is expected to take around 8 weeks of development time
 
 ### Phase III
 #### Phase III Goals
 Phase III will allow us to: 
-* Build new user web apps and mobile app interfaces (clients) 
 * For the sponsor, PEP, build a replacement for PEP-Web (and if necessary, PEP-Easy)
     * better, modern interface
     * responsive
 * Refine and implement enhanced features (if necessary) to the server, the API, and the security models
+* Add reporting
 
 #### Phase III Deliverables
-* PEP-Web 2020 Client (web app)
+* PEP-Web 2020 Client (web app) Beta Version
 * Enhancements to the server and API
+* Reports, including CounterReports
+
+#### Timing
+* Phase III is expected to take around 16-20 weeks of development time
 
 ### Phase IV
+#### Phase IV Goals
+* Beta testing client and server
+* Final review of project
+* Plan and potentially implement any needed Enhancements 
 * Clean up, finalize, project documentation and open source launch
 * Invite and encourage more participation
 
+#### Phase IV Deliverables
+* Beta bug base and corrections
+* project documentation
+* final versin 1.0 source code delivery
+* final version 1.0 fielding
 
-
-
+#### Timing
+* Phase IV is expected to take around 8 weeks of testing, documentation, and development time
