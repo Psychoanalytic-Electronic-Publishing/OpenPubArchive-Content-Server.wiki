@@ -1,3 +1,6 @@
+Update: We have gotten beyond this design issue.  It was related to the field types we were using and the analyzers for those field types.  Not a problem anymore!  Not sure this page is worth keeping.
+
+--------------------
 In testing Solr's handling of PEP's XML data, I've run into a design issue, that with my more limited experience with Solr, I can't think of an optimized solution.  I will document it here, so it can be discussed and addressed.
 
 At issue, in my testing, is that Solr wants to search the bare text, without tagging in order to correctly identify proximity matches, and to avoid matches based on the markup itself (since otherwise, it would just consider that as text).
