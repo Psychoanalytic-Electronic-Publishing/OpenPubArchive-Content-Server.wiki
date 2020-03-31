@@ -1,6 +1,9 @@
-PEP has a sample set of data in XML, PDF, and JPGs, available for development and testing purposes.  This page is written to describe the sample data, but it also illustrates our current folder system for assigning documents to "Products" and implied access rights (embargos). 
+PEP has a sample set of data in XML, PDF, and JPGs, available for development and testing purposes.  This page is written to describe the sample data, but it also illustrates our current folder system for assigning documents to "Products" and implied access rights (embargos).
 
-* Folder at top FTP Level:
+**March 2020 UPDATE:** While this is still how the PEP Data is organized in a file system, OPAS actually loads all data to the Solr database, so a folder structure is not the key.  Also the OPAS system manages the embargo rights differently, as we have assigned rights management to an external part of the system (the account database).
+
+### File organization
+* Folder at top Level:
     * _PEPArchive (goes with the "PEPArchive" subscription enabled through SecureCenter (historical data before the embargo/wall). 
         * Within this and other folders, subfolders are by journal and volume
         * PEPArchive is most of PEP content, containing journals, books, and XML documents for videos.  (Note: videos are represented by a XML document with a callout to Wistia where they are stored. The XML document contains the transcription) 
@@ -30,4 +33,5 @@ Within all the article folders above, there can be books, journals, and videos (
 
 Looking at our product configuration versus the subscription model, although we currently put Books, Videos and Journals together under _PEPArchive, we could easily separate these into three different subtrees for clarity and potentially easier server implementation. 
 
+**March 2020 Update**: It's under discussion whether IJPOpen and IJP Chinese may be moved to a separate system since they operate under completely different constraints.
 
