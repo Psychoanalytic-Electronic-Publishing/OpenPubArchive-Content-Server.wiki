@@ -1,26 +1,18 @@
 # **Welcome to the Open-Pub-Archive Software (OPAS) wiki!**
 
-Software for online publishing of journal archives - Open Publications Archive Software (OPAS, working Acronym for project)
+Open Publications Archive Software (OPAS, working Acronym for project) - Software for online publishing of journal archives
 
 The purpose of this project is to produce software to publish an archive of journals to the web. The first version is based on the requirements of Psychoanalytic Electronic Publishing (PEP), a non-profit company, who currently operate www.PEP-Web.org via commercial software to publish journals and books in the subject domain of Psychoanalysis. The goal is to rebuild and replace that software with a completely open source alternative. This project is sponsored and directed initially by PEP.
 
 While the software that's part of this project is open source, the content any implementation may host does not need to be free or open source. In the case of PEP, the content to be hosted is not, which will drive at least the default configuration described below.
 
-The project plan is to build a server, written in Python and based on the Apache Solr engine. It will have a RESTful interface, so that various clients can be written, which may be modules in this project or separate projects.
+The plan is to build a server, written in Python and based on the Apache Solr engine. It will have a RESTful API, so that various clients can be written, which may be modules in this project or separate projects.
 
-The server will permit the upload of documents in XML and text-based PDF formats, as a core. (A starting list of fields import to project sponsor PEP, from their DTD, can be seen [[here|PEP Search Schema]]).  Uploads will be via FTP, with a web interface to start ingestion. The FTP target site will ingest documents organized in file trees by copyright restrictions: Archive, Current, and Free, as PEP's existing system does. These file trees correspond to predefined embargo periods for the content, where Current documents may be time embargoed so that the full content may not be displayable to end users until the embargo period ends. Moving documents from one file tree to another is a simple way to manipulate the embargo, but it may also optionally be done and supported by metadata tagging embargo dates.
+The server will permit the upload of documents in XML as a core format. (A starting list of fields import to project sponsor PEP, from their DTD, can be seen [[here|PEP Search Schema]]). The server will convert to HTML on the fly or plain text using XSLT style sheets. 
+  
+Although originally it was thought that files would be loaded to FTP and then ingestion from an online process started, early work suggests that the speed is about the same to simply run an ingestion program and remotely upload to the storage/indexing engine directly.  Either way can be used by others adapting the system.  The current ingestion program, is somewhat PEP DTD/Schema specific as is the Solr database schema itself.  A more generic approach would add support for a standard DTD/Schema like JATS, but PEP currently has it's own custom document DTD.
 
 ![alt text](https://github.com/nrshapiro/openpubarchive/blob/master/images/PEP-Web%202020%20System%20Diagram.jpg "System architecture overview")
-
-A "OPAS Admin" web page will be used to initiate ingestion, and will provide live progress indications. The FTP target site will maintain the current documents uploaded, and thus the system can be updated and additional documents uploaded by adding to the file trees. All XML files must be valid per the designated DTD, or errors will be logged. The error status and log file shall be accessible via the admin page.
-
-A fourth FTP file tree, PDFOriginals, will contain a set of original PDF files which are included as support files, not indexed. These support files will be the original scans or textual PDFs for the XML files indexed by the system. These are provided administrators and end users to verify the accuracy of the XML archives, as well as show original formatting. These files are not required, but where provided, will match the file names of any indexed XML documents in the ingested tree.
-
-Access to the documents in the Archive will be controlled by a user-id/password system initially. Adding users and their permissions will be done manually by designated administrative users, as part of the admin web pages, rather than a user-initiated sign up form, initially. Eventually, the user security system will be enhanced to included other forms of authentication, including IP authentication and federated login via OpenAthens and Shibboleth.
-
-A third group of administrative pages will be used to verify and test the document database. This will consist of a table of document counts by document categories (journal/book/video, year, embargo type) and a query capability, where a list of matching documents can be displayed for any queried metadata field, and the specific document viewed in source form by selecting one of the list entries.
-
-A second phase of the project will focus on adding RESTful interface to allow client applications to be used to access the data, including end-user and client-developer authentication. Sample clients may be included, but real-use clients will be developed under a separate project.
 
 The README.md file contains the project description and initial project plan for Phase I.  This project, server only, will be in two phases, with likely extensions and enhancements in a third phase.  Client development will be handled as separate projects.
 
