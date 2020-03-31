@@ -13,7 +13,7 @@ The server will permit the upload of documents in XML as a core format. (A start
 Although originally it was thought that files would be loaded to FTP and then ingestion from an online process started, early work suggests that the speed is about the same to simply run an ingestion program and remotely upload to the storage/indexing engine directly.  Either way can be used by others adapting the system.  The current ingestion program, is somewhat PEP DTD/Schema specific as is the Solr database schema itself.  A more generic approach would add support for a standard DTD/Schema like JATS, but PEP currently has it's own custom document DTD.
 
 
-![alt text](https://github.com/nrshapiro/openpubarchive/blob/aws/OPAS_Modules_and_Data_Flow_v3p03.gif "System architecture overview")
+![alt text](https://github.com/nrshapiro/openpubarchive/blob/aws/OPAS_Modules_and_Data_Flow.gif "System architecture overview")
 
 The README.md file contains the project description and initial project plan for Phase I.  This project, server only, will be in two phases, with likely extensions and enhancements in a third phase.  Client development will be handled as separate projects.
 
