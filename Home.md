@@ -10,6 +10,8 @@ The goal is to build a server, written in Python and based on the Apache Solr se
 
 The server will permit the upload of documents in XML as a core format. (A starting list of fields import to project sponsor PEP, from their DTD, can be seen [[here|PEP Search Schema]]). The server will convert to HTML on the fly or plain text using XSLT style sheets. 
 
+### Current Status
+
 As of March 31, 2020, the AWS branch of the repository now contains Alpha 3 of the server, with a v2 iteration of the restful interface.  A PEP specific load program loads data per the current PEP-Web formats, which is per PEP's own DTD.  The schema is currently based on that DTD.
   
 Although originally it was thought that files would be loaded to FTP and then ingestion from an online process started, early work suggests that the speed is about the same to simply run an ingestion program and remotely upload to the storage/indexing engine directly.  Either way can be used by others adapting the system.  
