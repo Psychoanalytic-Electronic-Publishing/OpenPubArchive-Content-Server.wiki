@@ -1,9 +1,11 @@
-In other areas of the Wiki, I describe the project phases in general terms.  The purpose of the phases is to divide the project into smaller chunks which will allow us to:
-1) distribute the effort
-2) make sure we have made the right technology and development resource choices.  
+In other areas of the Wiki, I describe the project phases in general terms.  This is more specifically a project plan, with specifics, and I will update as we move along.
+
+The purpose of the below phases is to divide the project into smaller chunks which will allow us to:
+1. distribute the effort
+1. make sure we have made the right technology and development resource choices.  
 
 ### Phase I
-Phase I was designed as a simple setup phase of the core technology on the server side.  It's designed to be lightweight because it is also a feasibility test of the identified set of software choices; this phase may be repeated with different choices if it is determined that the selected components were not sufficient after this small setup/test.  Minor adjustments to choices may also be made dynamically in this phase (for example, switching engines to ElasticSearch rather than Solr).
+Phase I was designed as a simple setup phase of the core technology on the server side.  It was designed to be lightweight because it is also a feasibility test of software choices; this phase may be repeated with different choices if it is determined that the selected components were not sufficient after this small setup/test.  Minor adjustments to choices may also be made dynamically in this phase (for example, switching engines to ElasticSearch rather than Solr).
 
 #### Phase I Goals 
 * Allow us to:
@@ -13,6 +15,7 @@ Phase I was designed as a simple setup phase of the core technology on the serve
 
 #### Phase I Deliverables and Activities:
 1. Setup of AWS, potentially using Docker or similar to allow us (and as part of the open source theme) to port/replicate 
+> **Update 20200331**: Docker can host all instances together, but we've found it easier to maintain as separate installs of MySQL, Solr, and the Python Server with FastAPI as each of these are separately updated.
 2. Setup of Solr, designed with considerations in terms of data retrieval for our functional requirements which are summarized in this short document: 
     https://docs.google.com/document/d/1iZic7Y20SSy4puE7VuqRsG8fK_OsxP7ECfXEOEp60A4/edit#heading=h.dccim5ftz5uz
 3. Deliverables to include, as part of a minimalistic working server:
@@ -25,11 +28,12 @@ Phase I was designed as a simple setup phase of the core technology on the serve
         * Also, of course, access to the Solr admin pages.  
     In other words, we don't mean to replicate functionality in the Solr admin pages; but we want the admin workflow streamlined and easy, so that can be a consideration and discussion in the administrative design, much of which can be enhanced in later phases.
     * A means to test retrieval of the loaded documents, potentially part of our API, if necessary, so that we can test not only documents/fields stored in Solr but anything that's just indexed and not stored.  Note that if the design includes data that's not stored, except for PDFs, we need hit highlighting.  This could be implemented by adapting a single REST endpoint from the current PEP API.
-    * considerations and potential documentation in terms of data retrieval for our functional requirements which are summarized in this short document: 
-    https://docs.google.com/document/d/1iZic7Y20SSy4puE7VuqRsG8fK_OsxP7ECfXEOEp60A4/edit#heading=h.dccim5ftz5uz
+    * considerations and potential documentation in terms of data retrieval for our functional requirements 
 
 #### Timing
 Phase I should take around 3-4 weeks of development time.  However, it may require more as we encounter hurdles, or if there are technology switches within.
+
+> **Update 20200331**: We use the Python 3 program solrXMLWebLoad instead to load data directly to the Solr server running in a Bitnami container on AWS.  The Original PDFs and graphics files are loaded to AWS S3 using the commercial sync program Goodsync.
 
 ### Phase II
 Phase II could have been integrated with Phase I as both parts are essential for a useful server.  However, it was separated just to minimalize the effort required in Phase I to allow us to test the technology choices.
@@ -54,6 +58,8 @@ Phase II will allow us to:
 #### Timing
 * Phase II is expected to take around 8 weeks of development time
 
+> **Update 20200331**:  The high level API from PEP-Web API 1.0 has been adopted with some minor changes.  To version it separately, it's been bumped to V2.  It's assumed as we move further along with a new client, more functions may be added and existing functions tweaked.  PEP's PEP-Easy UI app, which used V1 of the API, was modified SLIGHTLY to allow it to be used as a test front end.  Security profiles (i.e., SecurityCenter) were removed from the OPAS server design, and are now part of a separate Account System Software which will also be open source.  
+
 ### Phase III
 #### Phase III Goals
 Phase III will allow us to: 
@@ -70,6 +76,8 @@ Phase III will allow us to:
 
 #### Timing
 * Phase III is expected to take around 16-20 weeks of development time
+
+> **Update 20200331**:  We are now starting Phase III  
 
 ### Phase IV
 #### Phase IV Goals
