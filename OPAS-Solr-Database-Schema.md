@@ -60,14 +60,50 @@ Fields without prefixes, of interest:
          - "p_caption": 902
       - **authors** - Author names in string type, case sensitive.  Not a text field, must use wildcards, e.g., art_authors:Freud*
       - **art_authors** - Author names in string type, case insensitive. Not a text field, must use wildcards, e.g., art_authors:freud*
-      - **art_level** - level 1 is at the top document level; level 2 is a paragraph; the parent_tag can be body (p_body) 
-      - **art_level** - level 1 is at the top document level; level 2 is a paragraph; the parent_tag can be body (p_body) 
-      - **art_level** - level 1 is at the top document level; level 2 is a paragraph; the parent_tag can be body (p_body) 
-      - **art_level** - level 1 is at the top document level; level 2 is a paragraph; the parent_tag can be body (p_body) 
-      - **art_level** - level 1 is at the top document level; level 2 is a paragraph; the parent_tag can be body (p_body) 
+      - **art_sourcetype** - journal, book, or videostream 
+      - **art_type** - One of the article types:
+          - "ART":71969 (Scholarly Articles)
+          - "REV":36556 (Reviews)
+          - "ABS":10705 (Abstracts)
+          - "COM":8749  (Commentaries)
+          - "REP":3740  (Reports)
+          - "ANN":1224  (Announcements)
+          - "PRO":1222  (Profile: Bio, obituary, etc.)  
+          - "SUP":699   (Publication Support such as list of editors, contributors, reviewers                          editorial board, editorial consultants.)
+          - "ERA":298  (Errata)
+          - "VID":93   (Videos)
+          - "TOC":71   (Tables of Contents)
+      - **art_issn** - ISSN Number for journals
+      - **art_pgrg** - Page range
+      - **art_iss** - Issue
+      - **art_year** - Year (string), also **art_year_int** (integer)
+      - **art_vol** - Volume
+      - **art_lang** - Main language of article (lang is also at para level)
+
+  - Other fields of importance and interest:
+      - **reference_count** - Number of references
+      - **bib_authors** - Author names cited in bibliography
+      - **bib_titles** - Titles in the bibliography
+      - **bib_journaltitle** - Journals in the bibliography
+      - **bib_titles** - Titles in the bibliography
+      - **text** - Complete text of each document
+      - **para** - Each paragraph in a document as it's own field: these are art_level:2
+      - **lang** - The language tag for each paragraph: these are art_level:2
+      - **parent_tag** - The context (parent XML tag) of each paragraph in a document: these are art_level:2
+
+  - Statistical fields:
+      - **art_views_lastcalyear** - View counts for the previous calendar year
+      - **art_views_last1mos** - View counts for the previous month
+      - **art_views_last6mos** - View counts for the previous 6 months
+      - **art_views_last12mos** - View counts for the previous 12 months
+      - **art_cited_all** - Reference citation counts for this article
+      - **art_cited_5** - Reference citation counts for this article in the past 5 years
+      - **art_cited_10** - Reference citation counts for this article in the past 10 years
+      - **art_cited_20** - Reference citation counts for this article in the past 20 years
+
 ### Faceting
 
-  art_sourcetype
+  art_sourcetype (string): journal, book, or videostream
   art_type
   art_pgcount
   art_lang
