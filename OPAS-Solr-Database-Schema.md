@@ -38,6 +38,7 @@ Currently, the naming in the schema follows the general guideline which was base
   It's somewhat questionable in retrospect whether the art_ prefix is useful, or just adds an awkward overhead on naming.  Unfortunately, for the server which currently uses solrpy, the underscores in the field names interferes with some faceting options which would otherwise be available. Of course, the type suffixes invoke the same issue.
 
 Fields without prefixes, of interest:
+
       - lang (paragraph level) vs art_lang (document level) 
       - reference_count - Number of references in the article (so should have been art_reference_count)
 
@@ -79,6 +80,8 @@ Fields without prefixes, of interest:
       - **art_year** - Year (string), also **art_year_int** (integer)
       - **art_vol** - Volume
       - **art_lang** - Main language of article (lang is also at para level)
+      - **art_kwds** - Keywords in the keywords section of some articles, for full-text search
+      - **art_kwds_str** - Keywords as strings, to handle multiword keywords for faceting
 
   - Other fields of importance and interest:
       - **reference_count** - Number of references
@@ -89,7 +92,12 @@ Fields without prefixes, of interest:
       - **text** - Complete text of each document
       - **para** - Each paragraph in a document as it's own field: these are art_level:2
       - **lang** - The language tag for each paragraph: these are art_level:2
-      - **parent_tag** - The context (parent XML tag) of each paragraph in a document: these are art_level:2
+      - **parent_tag** - The context (parent XML tag) of each paragraph in a document.  (see art_level above for specifics)
+      - **terms_highlighted** - Words with emphasis/highlighting, in case they are of interest
+      - **glossary_terms** - Words tagged because they are in the PEP Consolidated Glossary
+      - **glossary_group_terms** - Words that match glossary groups in the PEP Consolidated Glossary
+      - **freuds_italics** - Words marked as freuds own emphasis/italics
+      - **glossary_terms** - Words tagged because they are in the PEP Consolidated Glossary
 
   - Statistical fields:
       - **art_views_lastcalyear** - View counts for the previous calendar year
@@ -101,17 +109,18 @@ Fields without prefixes, of interest:
       - **art_cited_10** - Reference citation counts for this article in the past 10 years
       - **art_cited_20** - Reference citation counts for this article in the past 20 years
 
-### Faceting
+### Useful fields for Faceting
 
-  art_sourcetype (string): journal, book, or videostream
-  art_type
-  art_pgcount
-  art_lang
-  art_kwds_str
-  bib_authors" type="string" indexed="true" stored="false" multiValued="true" docValues="true"/> 
-  bib_title
-  bib_journaltitle
-  reference_count
-  parent_tag
+  - art_sourcetype (string)
+  - art_type (string)
+  - art_pgcount (int)
+  - art_lang (string)
+  - art_kwds_str (string)
+  - bib_authors  (string)
+  - bib_title  (string)
+  - bib_journaltitle  (string)
+  - reference_count (int)
+  - parent_tag  (string)
 
+and, of course, the statistical fields above
 
