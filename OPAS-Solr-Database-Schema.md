@@ -109,21 +109,24 @@ Fields without prefixes, of interest:
       - **art_cited_10** - Reference citation counts for this article in the past 10 years
       - **art_cited_20** - Reference citation counts for this article in the past 20 years
 
-### Useful fields for Faceting
+### Fields for Faceting
 
 Besides providing information about counts by these attributes of search results, faceting gives us information to show to the user and provide a mechanism to base "refinement" of results, per the [schema search requirements here](https://github.com/nrshapiro/openpubarchive/wiki/PEP-Search-Schema)(https://github.com/nrshapiro/openpubarchive/wiki/PEP-Search-Schema).  
 
-  - art_source (Note: this is important so the UI can provide a mechanism for users to checkmark and limit to one or more sources, an often requested feature and per )
-  - art_sourcetype (string)
-  - art_type (string)
+  - art_source (string)**
+  - art_lang (string)**
+  - art_year (string)**
+  - art_sourcetype (string)**
+  - art_type (string)**
+  - art_kwds_str (string)**
   - art_pgcount (int)
-  - art_lang (string)
-  - art_kwds_str (string)
   - bib_authors  (string)
   - bib_title  (string)
   - bib_journaltitle  (string)
   - reference_count (int)
-  - parent_tag  (string)
+  - parent_tag (string)** (context of paragraphs)
+  - art_vol (only meaningful when search is limited to one source)
 
-and, of course, the statistical fields above
+** Required to provide refinement options to user (checkmark refinement)
+
 
