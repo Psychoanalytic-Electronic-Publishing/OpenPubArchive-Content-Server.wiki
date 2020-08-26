@@ -1,3 +1,4 @@
+## Running Changelog of the OPAS server Code
 **2020.08.26** - Testing and resolving issues with new endpoints (and updates to counts where they can change with data  in tests).
 
 **2020.08.25** - Adding new endpoint for querying the activity log, which is  represented in the RDS table (view) vw_user_session_activity.
