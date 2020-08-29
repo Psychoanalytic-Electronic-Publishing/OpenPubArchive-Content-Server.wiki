@@ -1,11 +1,32 @@
 ## Running Changelog of the OPAS server Code 
 (maintained at https://github.com/Psychoanalytic-Electronic-Publishing/OpenPubArchive-Content-Server/wiki/CHANGELOG.md)
 
-**2020.08.26** - Testing and resolving issues with new endpoints (and updates to counts where they can change with data  in tests).
+**2020.0829** - Added sourcename (source title) parameter to metadata information endpoints for source information per client app dev request
+- Misc
+   - Removed most of the v1 deprecated endpoints, particularly when they were just decorators for the v2 endpoint equivalent
+     - Removed related v1 tests
+   - Cleaned up docstrings (fix some doctests which had missed name changes)
+   - Normalize input values for journal, book and videostream in get_sources to fix input as journals, books etc.
+   - Raise the default return limit for CONTENTS and METADATA lists to 200
+
+**2020.0828** - Clean up
+- Clean up docstrings (fix some examples and apply markdown where needed
+- Add a few tests for error input
+- Tweak tests for PaDS permissions
+- Change default return of pads_login to return what it returns, even in case of error (rather than False)
+
+**2020.0827** - PaDS optimization update + Address need to update view data in Solr daily
+ - Added independent program (updateSolrViewData) to update Solr view data so this data can be updated automatically every day via a CRON job.
+ - Added subscription rights check for Archive and Current in PaDS to speed up checking when a subscription is valid.
+ - Misc:
+    - Trapped parameter error when the sourcecode specification is not complete and updated parameter description to emphasize FULL.
+    - Adjusted case of query parameter sourcecode in endpoint /v2/metadata_books to lower case for consistency with other query parameters.
+
+**2020.0826** - Testing and resolving issues with new endpoints (and updates to counts where they can change with data  in tests).
  - Renamed id column with user id as global_uid in views to cover any sort of user id from the authentication system (still should be unique)
  - fixed problem where dates with dashes weren't accepted (system just removes dashes from input)
 
-**2020.08.25** - Adding new endpoint for querying the activity log, which is  represented in the RDS table (view) vw_reports_session_activity.  The two reports availabe so far: 
+**2020.0825** - Adding new endpoint for querying the activity log, which is  represented in the RDS table (view) vw_reports_session_activity.  The two reports availabe so far: 
 
 **2020.0824** - Added more error trapping to catch errors occurring in the interaction between PEP-Easy and OPAS.  Caught a few places where, under some input conditions, values needed were not being set.  Still have one problem, but it's in PEP-Easy, where the URL asking for a document produces a 404 error, having to do with the ?search= parameter which provides the information about the prior search so the highlights
 
