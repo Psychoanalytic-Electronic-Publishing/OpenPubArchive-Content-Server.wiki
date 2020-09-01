@@ -2,13 +2,17 @@
 (maintained at https://github.com/Psychoanalytic-Electronic-Publishing/OpenPubArchive-Content-Server/wiki/CHANGELOG.md)
 
 **2020.0901** - Added CSV download for /Database/MostCited and /Database/MostViewed endpoints 
-- Misc
-   - More cleaned up as usual, some literal strings in endpoints moved to opasConfig.
+- Misc clean up
+   - some inconsistencies in header variable dash vs underscore naming fixed.  All header variables now use - now, including x_api_authorize, which is now x-api-authorize (as of this build)
+   - some literal strings in endpoints moved to opasConfig.
+   - Solr subdocuments for are still used when query parameter paratext is used; for qtermlists, artlevel1 is the way to enter simulated (and other) non sub queries. You can still use the "para" field to search the subdocuments, but if you don't specify level2, you won't get the document metadata in the return information.  
+   - The subdocuments are also still useful for GW/SE concordance mapping since the paragraphs can be recalled by the language ID lgid.
 
 **2020.0831** - Fixed load of GW and SE type labels
 - Solr Schema changes
   - Added _syn copyfields for art_level:1 zones thesaurus matching, e.g., dreams_xml
-  - Added back body_xml field for art_level:1 based simulated paragraph level search using proximity
+  - Added (back) body_xml field for art_level:1 based simulated paragraph level search using proximity
+  - Added para_art_id to subdocuments, to allow the server to grab the parent document information manually, though it doesn't do that currently.
 
 **2020.0829** - Added sourcename (source title) parameter to metadata information endpoints for source information per client app dev request
 - Misc
