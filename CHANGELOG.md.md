@@ -2,6 +2,7 @@
 (maintained at https://github.com/Psychoanalytic-Electronic-Publishing/OpenPubArchive-Content-Server/wiki/CHANGELOG.md)
 
 **2020.0901** - Added CSV download for /Database/MostCited and /Database/MostViewed endpoints 
+- requirements.txt update to include new library additions, pandas and its dependencies numpy and pytz
 - Misc clean up
    - some inconsistencies in header variable dash vs underscore naming fixed.  All header variables now use - now, including x_api_authorize, which is now x-api-authorize (as of this build)
    - some literal strings in endpoints moved to opasConfig.
