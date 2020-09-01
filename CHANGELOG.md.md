@@ -1,6 +1,15 @@
 ## Running Changelog of the OPAS server Code 
 (maintained at https://github.com/Psychoanalytic-Electronic-Publishing/OpenPubArchive-Content-Server/wiki/CHANGELOG.md)
 
+**2020.0901** - Added CSV download for /Database/MostCited and /Database/MostViewed endpoints 
+- Misc
+   - More cleaned up as usual, some literal strings in endpoints moved to opasConfig.
+
+**2020.0831** - Fixed load of GW and SE type labels
+- Solr Schema changes
+  - Added _syn copyfields for art_level:1 zones thesaurus matching, e.g., dreams_xml
+  - Added back body_xml field for art_level:1 based simulated paragraph level search using proximity
+
 **2020.0829** - Added sourcename (source title) parameter to metadata information endpoints for source information per client app dev request
 - Misc
    - Removed most of the v1 deprecated endpoints, particularly when they were just decorators for the v2 endpoint equivalent
@@ -26,7 +35,7 @@
  - Renamed id column with user id as global_uid in views to cover any sort of user id from the authentication system (still should be unique)
  - fixed problem where dates with dashes weren't accepted (system just removes dashes from input)
 
-**2020.0825** - Adding new endpoint for querying the activity log, which is  represented in the RDS table (view) vw_reports_session_activity.  The two reports availabe so far: 
+**2020.0825** - Adding new endpoint for querying the activity log, which is  represented in the RDS table (view) vw_reports_session_activity.  The two reports available so far: 
 
 **2020.0824** - Added more error trapping to catch errors occurring in the interaction between PEP-Easy and OPAS.  Caught a few places where, under some input conditions, values needed were not being set.  Still have one problem, but it's in PEP-Easy, where the URL asking for a document produces a 404 error, having to do with the ?search= parameter which provides the information about the prior search so the highlights
 
