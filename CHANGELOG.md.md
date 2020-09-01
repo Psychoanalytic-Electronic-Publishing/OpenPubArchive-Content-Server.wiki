@@ -6,8 +6,9 @@
 - Misc clean up
    - some inconsistencies in header variable dash vs underscore naming fixed.  All header variables now use - now, including x_api_authorize, which is now x-api-authorize (as of this build). [ETA: IMPORTANT NOTE: AWS Beanstalk removes header variables with _ so absolutely not for future use!]
    - some literal strings in endpoints moved to opasConfig.
-   - Solr subdocuments for are still used when query parameter paratext is used; for qtermlists, artlevel1 is the way to enter simulated (and other) non sub queries. You can still use the "para" field to search the subdocuments, but if you don't specify level2, you won't get the document metadata in the return information.  
-   - The subdocuments are also still useful for GW/SE concordance mapping since the paragraphs can be recalled by the language ID lgid.
+   - Solr subdocuments present a problem for multifield paragraph-level search (as discussed in the issues).  Prepped schema for doing multifield search at artLevel1 rather than subdocuments artLevel2).  To use multifield paragraph level search currently, if the fields are to be ANDed (or works), the OPAS server code rather than Solr would need to do the intersection of the two search results. Added the parent doc_id art_doc_id to the schema so that this is indeed possible to do later on.
+     - subdocuments are still currently used when query parameter paratext is used; this is the most accurate way to search within paragraphs if you don't need to do ANDs between fields, which Solr syntax can't handle in the query.  Ands work within the same field of course.  For qtermlists, artlevel2 is still the way to do paralevel search, but again, don't AND different fields using the Connector.  If you need to search multiple fields at the paragraph level, use the artlevel1 simulated approach, using proximity search distance of 25.    
+     - Note that the subdocuments are also still useful for GW/SE concordance mapping since the paragraphs can be recalled by the language ID lgid.
 
 **2020.0831** - Fixed load of GW and SE type labels
 - Solr Schema changes
