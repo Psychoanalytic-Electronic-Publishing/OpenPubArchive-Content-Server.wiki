@@ -4,7 +4,7 @@
 **2020.0901** - Added CSV download for /Database/MostCited and /Database/MostViewed endpoints 
 - requirements.txt update to include new library additions, pandas and its dependencies numpy and pytz
 - Misc clean up
-   - some inconsistencies in header variable dash vs underscore naming fixed.  All header variables now use - now, including x_api_authorize, which is now x-api-authorize (as of this build)
+   - some inconsistencies in header variable dash vs underscore naming fixed.  All header variables now use - now, including x_api_authorize, which is now x-api-authorize (as of this build). [ETA: IMPORTANT NOTE: AWS Beanstalk removes header variables with _ so absolutely not for future use!]
    - some literal strings in endpoints moved to opasConfig.
    - Solr subdocuments for are still used when query parameter paratext is used; for qtermlists, artlevel1 is the way to enter simulated (and other) non sub queries. You can still use the "para" field to search the subdocuments, but if you don't specify level2, you won't get the document metadata in the return information.  
    - The subdocuments are also still useful for GW/SE concordance mapping since the paragraphs can be recalled by the language ID lgid.
