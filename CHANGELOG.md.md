@@ -1,6 +1,12 @@
 ## Running Changelog of the OPAS server Code 
 (maintained at https://github.com/Psychoanalytic-Electronic-Publishing/OpenPubArchive-Content-Server/wiki/CHANGELOG.md)
 
+**2020.0902** - Work In Progress
+- Harmonized all limit defaults to the DEFAULT_LIMIT values I had set up in opasConfig (but had not filled in for all of the relevant endpoints throughout the code)
+- Set up a few "no limit" options per request: For MostCited, MostViewed if download is selected, and you leave limit at the default, there's no limit.
+- Fixed glossary endpoint POST version number, which was v3
+
+
 **2020.0901** - Added CSV download for /Database/MostCited and /Database/MostViewed endpoints 
 - requirements.txt update to include new library additions, pandas and its dependencies numpy and pytz
 - docker-compose file to load Solr set to increase JVM memory to 1GB
