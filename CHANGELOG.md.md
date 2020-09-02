@@ -3,6 +3,7 @@
 
 **2020.0901** - Added CSV download for /Database/MostCited and /Database/MostViewed endpoints 
 - requirements.txt update to include new library additions, pandas and its dependencies numpy and pytz
+- docker-compose file to load Solr set to increase JVM memory to 1GB
 - Misc clean up
    - some inconsistencies in header variable dash vs underscore naming fixed.  All header variables now use - now, including x_api_authorize, which is now x-api-authorize (as of this build). [ETA: IMPORTANT NOTE: AWS Beanstalk removes header variables with _ so absolutely not for future use!]
    - some literal strings in endpoints moved to opasConfig.
