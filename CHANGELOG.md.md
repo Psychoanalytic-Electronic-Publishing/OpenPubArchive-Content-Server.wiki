@@ -5,7 +5,7 @@
 - Harmonized all limit defaults to the DEFAULT_LIMIT values I had set up in opasConfig (but had not filled in for all of the relevant endpoints throughout the code)
 - Set up a few "no limit" options per request: For MostCited, MostViewed if download is selected, and you leave limit at the default, there's no limit.
 - Fixed glossary endpoint POST version number, which was v3
-
+- Added s3 routine get_s3_matching_files to opasFileSupport to allow solrXMLWebLoad to load files in s3 pep-web-xml bucket
 
 **2020.0901** - Added CSV download for /Database/MostCited and /Database/MostViewed endpoints 
 - requirements.txt update to include new library additions, pandas and its dependencies numpy and pytz
