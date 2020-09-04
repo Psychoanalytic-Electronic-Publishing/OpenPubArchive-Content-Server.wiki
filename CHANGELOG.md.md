@@ -1,11 +1,16 @@
 ## Running Changelog of the OPAS server Code 
 (maintained at https://github.com/Psychoanalytic-Electronic-Publishing/OpenPubArchive-Content-Server/wiki/CHANGELOG.md)
 
-**2020.0902** - Work In Progress
+**In Progress** solrAWSLoader/solrXMLWebLoad changes
+   - Working on a new variant of the load, solrAWSLoader which will be run from AWS by the automatic load process.  
+   - Added routines to opasFileSupport to allow solrXMLWebLoad/solrAWSLoader to load files from an s3 pep-web-xml bucket.  solrAWSLoader is being configured as a version of the loader which can be run on AWS directly.  It will not have the full range of switches used to selectively load data 
+   - Moved the citation count routines from solrXMLWebLoad to the updateSolrViewData program so that citation counts can be updated along with  the views data on a weekly basis.
+
+**2020.0903**
 - Harmonized all limit defaults to the DEFAULT_LIMIT values I had set up in opasConfig (but had not filled in for all of the relevant endpoints throughout the code)
 - Set up a few "no limit" options per request: For MostCited, MostViewed if download is selected, and you leave limit at the default, there's no limit.
 - Fixed glossary endpoint POST version number, which was v3
-- Added s3 routine get_s3_matching_files to opasFileSupport to allow solrXMLWebLoad to load files in s3 pep-web-xml bucket
+- Added similarcount parameter to /Documents/Document endpoint to allow return of similar documents data for a document retrieval
 
 **2020.0901** - Added CSV download for /Database/MostCited and /Database/MostViewed endpoints 
 - requirements.txt update to include new library additions, pandas and its dependencies numpy and pytz
