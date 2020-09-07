@@ -6,9 +6,10 @@
    - Added routines to opasFileSupport to allow solrXMLWebLoad/solrAWSLoader to load files from an s3 pep-web-xml bucket.  solrAWSLoader is being configured as a version of the loader which can be run on AWS directly.  It will not have the full range of switches used to selectively load data 
    - Moved the citation count routines from solrXMLWebLoad to the updateSolrViewData program so that citation counts can be updated along with  the views data on a weekly basis.
    - Presearch field functon in progress, which returns more information than search-in-field but can be used similarly.  The idea is to build a matrix of rules where they can be evaluated against one another rather than the current hierarchical rule SmartSearch.
+   - Language linking attr in GW/SE have been added to the XSLT with `data-` prefixed so they are included in the HTML as well as the XML
 
 **2020.0906**
-- Tightened up SmartSearch on the Title match rule; still needs tuning
+- Tightened up SmartSearch on the Title match rule; still needs tuning but now it won't supercede phrase search
 - Reports - Added a download option; fixed some errors
 
 **2020.0903**
