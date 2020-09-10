@@ -7,7 +7,12 @@ This document is to try and guide developers in the use of the facilities of the
 # API_Keys
 Currently, almost all of the functionality of the API is open to any client app without registration.  This may change in the future, if it is determined that for security reasons, it is better to have apps register to use the functionality.  That doesn't mean it will not be open for usage...only that the API requires traceability for usage.
 
+# Client ID and Session ID
+
+If you are writing a client for one of our installations (instances) of the OpenPubArchive we require that you supply a client id and session id so that we may collect usage statistics.  Also, for operations under /v2/Documents which require permissions, these are used to verify document access permissions with the authentication server for the current client user.  For this usage, `client-session` should be the session id assigned to the user by the authentication server (in our case PaDS).
+
 # Searching
+
 The OPAS API provides traditional publication based schema-centric access to online books, journals, and transcripted videos.  Full-text search across entire documents, zoned search, and metadata search for document regions are supported by the schemas.  The full-text data is stored in the database itself, as XML.  Images are stored externally.  The XML is parsed using a schema and XML DTD specific program.  The server supports on demand conversion of the XML to HTML, as well as to ePUB and PDF formats.
 
 The DTD for documents is the PEPXML DTD. This is a simple, basic DTD that has served the needs of PEP for it's document representation.  In the future, we hope to use other DTDs, particularly the standard JATS DTDs.
