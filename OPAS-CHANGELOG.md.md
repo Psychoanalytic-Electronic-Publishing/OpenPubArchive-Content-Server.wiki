@@ -7,6 +7,10 @@
    - Moved the citation count routines from solrXMLWebLoad to the updateSolrViewData program so that citation counts can be updated along with  the views data on a weekly basis.
    - Presearch field function in progress, which returns more information than search-in-field but can be used similarly.  The idea is to build a matrix of rules where they can be evaluated against one another rather than the current hierarchical rule SmartSearch.
 
+**2020.0913**
+- Removing unused imports and commented code
+- Cleaning up and moving more error messages to errorMessages
+
 **2020.0912**
 - Added a parameter to select the semantics of the term-id - it can be ID, name or group (group name).
 - updated the routine to check via the new authorization calls
