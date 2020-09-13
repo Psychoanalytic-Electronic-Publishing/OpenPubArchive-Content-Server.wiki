@@ -7,6 +7,12 @@
    - Moved the citation count routines from solrXMLWebLoad to the updateSolrViewData program so that citation counts can be updated along with  the views data on a weekly basis.
    - Presearch field function in progress, which returns more information than search-in-field but can be used similarly.  The idea is to build a matrix of rules where they can be evaluated against one another rather than the current hierarchical rule SmartSearch.
 
+**2020.0912**
+- Added a parameter to select the semantics of the term-id - it can be ID, name or group (group name).
+- updated the routine to check via the new authorization calls
+- allowing for limited return if not authorized, added xslt with matching class in output for formatting like the main return
+- Grab the front glossary TOC document from the docs core before going for the details in the glossary core.
+
 **2020.0909**
 - New Endpoint /v2/Documents/Concordance to request a concording paragraph (currently limited to SE and GW).  Whereas it could be done through search, this method is schema independent (at least you don't need to know the field name)
 - Language linking attr in GW/SE have been added to the XSLT with `data-` prefixed so they are included in the HTML as well as the XML
