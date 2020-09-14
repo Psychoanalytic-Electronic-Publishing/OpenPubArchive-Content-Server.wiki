@@ -2,8 +2,6 @@
 (maintained at https://github.com/Psychoanalytic-Electronic-Publishing/OpenPubArchive-Content-Server/wiki/CHANGELOG.md)
 
 **In Progress** solrAWSLoader/solrXMLWebLoad changes
-   - Working on a new variant of the load, solrAWSLoader which will be run from AWS by the automatic load process.  
-   - Added routines to opasFileSupport to allow solrXMLWebLoad/solrAWSLoader to load files from an s3 pep-web-xml bucket.  solrAWSLoader is being configured as a version of the loader which can be run on AWS directly.  It will not have the full range of switches used to selectively load data 
    - Moved the citation count routines from solrXMLWebLoad to the updateSolrViewData program so that citation counts can be updated along with  the views data on a weekly basis.
    - Presearch field function in progress, which returns more information than search-in-field but can be used similarly.  The idea is to build a matrix of rules where they can be evaluated against one another rather than the current hierarchical rule SmartSearch.
 
