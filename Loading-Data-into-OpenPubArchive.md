@@ -11,7 +11,7 @@ loads article information and bibliography entries into the MySQL database
 The setup of the cores and MySQL database are configured in localsecrets.  The settings are 
 as configured (shared) with the OPAS Server. 
 
-If the server settings in localsecrets specifies an S3_KEY, and credentials such as S3_SECRET, S3 is used as the data source.
+If the server settings in localsecrets specifies an `S3_KEY`, and credentials in `S3_SECRET`, then _AWS S3_ is used as the data source.
 The root path of the data default to the XML_ORIGINALS_PATH setting, e.g.:
 
     XML_ORIGINALS_PATH = "pep-web-xml"
@@ -40,7 +40,44 @@ Most useful option choices:
 
 ```
 
-Common Invocation Examples:
+Full Set of Options
+```
+Options:
+  --version                                 Show program's version number and exit
+  -h, --help                                Show this help message and exit
+  -a, --allfiles                            Option to force all files to be updated on the
+                                             specified cores.
+  --after=CREATED_AFTER                     Load files created or modifed after this datetime (use
+                                                                                YYYY-MM-DD format).
+  -d ROOTFOLDER, --dataroot=ROOTFOLDER      Root folder path where input data is located
+  --key=FILE_KEY                            Key for a single file to process, e.g., AIM.076.0269A.
+                                            Use in conjunction with --sub for faster processing of
+                                            single files on AWS
+  -l LOGLEVEL, --loglevel=LOGLEVEL          Level at which events should be logged (DEBUG, INFO,
+  --logfile=LOGFILE                         Logfile name with full path where events should be logged
+  --nocheck                                 Don't prompt whether to proceed.
+  --pw=HTTPPASSWORD                         Password for the server
+  -r, --reverse                             Whether to run the files selected in reverse
+  --resetcore                               reset the data in the selected cores (author core is
+                                            reset with the fulltext core).
+  --sub=SUBFOLDER                           Sub folder of root folder specified via -d to process
+  --test                                    Run Doctests
+  --userid=HTTPUSERID                       UserID for the server
+  --verbose                                 Display detailed status and operational timing info as load
+                                            progresses.
+```
+
+
+
+# PEP Common Invocation Examples
+
+PEP's S3 storage is setup with a XML root folder as pep-web-xml.  There are four subfolders which reflect the collections of the data set:
+```
+  _PEPArchive
+  _PEPCurrent
+  _PEPFree
+  _PEPOffsite
+```
   Force Update all files from the root and down (default, set in localsecrets, pep-web-xml)
 
      python opasDataLoader.py -a --nocheck
@@ -52,7 +89,7 @@ Common Invocation Examples:
      python opasDataLoader.py 
      python opasDataLoader.py --reverse
 
-  Update all of PEPCurrent
+  Update all of _PEPCurrent
 
      python opasDataLoader.py -a --sub _PEPCurrent
 
@@ -67,11 +104,6 @@ Common Invocation Examples:
   Update one file:
 
      python opasDataLoader.py -a --key AIM.076.0309A --sub _PEPCurrent
-
-## Note for PEP Usage:
-  S3 is set up with subfolders _PEPArchive, _PEPCurrent, _PEPFree, _PEPOffsite
-    under pep-web-xml to allow easy processing of one archive type using
-    the --sub option
 
 # Status
 ## Current
