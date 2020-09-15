@@ -1,6 +1,6 @@
 # Introduction
 
-The repository includes a program for loading data into the default (PEP-based) schema.
+The repository includes a program for loading data into the default (PEP-based) schema, _opasDataLoader_
 
 This program loads articles into the Docs, Authors, and Glossary Solr cores and
 loads article information and bibliography entries into the MySQL database
