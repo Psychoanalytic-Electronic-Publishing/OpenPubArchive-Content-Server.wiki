@@ -8,8 +8,8 @@ This program loads articles into the Docs, Authors, and Glossary Solr cores and
 loads article information and bibliography entries into the MySQL database
 (RDS or MySQL).
 
-The setup of the cores and MySQL database are onfigured in localsecrets.  The settings are 
-as configured with the OPAS Server. 
+The setup of the cores and MySQL database are configured in localsecrets.  The settings are 
+as configured (shared) with the OPAS Server. 
 
 If the server settings in localsecrets specifies an S3_KEY, and credentials such as S3_SECRET, S3 is used as the data source.
 The root path of the data default to the XML_ORIGINALS_PATH setting, e.g.:
