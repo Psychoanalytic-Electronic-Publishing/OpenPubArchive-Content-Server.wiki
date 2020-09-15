@@ -1,3 +1,5 @@
+This documentation is hosted at: https://github.com/Psychoanalytic-Electronic-Publishing/OpenPubArchive-Content-Server/wiki/Loading-Data-into-OpenPubArchive
+
 # Introduction
 
 The repository includes a program for loading data into the default (PEP-based) schema, _opasDataLoader_
@@ -19,7 +21,12 @@ This can be overridden using the -d option on invocation.
 This data loader is specific to PEP Data and Bibliography schemas but can 
 serve as a model or framework for other schema loaders.
 
-Example Invocation:
+# Setup
+
+The program is installed as part of the OPAS server respository files.  The program requires several OPAS libraries in folder _lib_.
+Like OPAS, it requires Python 3.7 or later.
+
+# Example Invocations
 
         $ python opasDataLoader.py
         
@@ -29,7 +36,7 @@ Most useful option choices:
  --sub subfolder/path   Start with this subfolder of the root (can add sublevels to that)
  --key                  Do just one file with the specified PEP locator (e.g., --key AIM.076.0309A)
  --nocheck              Don't prompt whether to proceed after showing setting/option choices
- --resetcores           Reset all the cores (clear all data).  Does not clear the SQL database though.
+ --resetcores           Reset all the cores (clear all data).  Does not clear the SQL database.
 
 ```
 
@@ -61,7 +68,7 @@ Common Invocation Examples:
 
      python opasDataLoader.py -a --key AIM.076.0309A --sub _PEPCurrent
 
-Note:
+## Note for PEP Usage:
   S3 is set up with subfolders _PEPArchive, _PEPCurrent, _PEPFree, _PEPOffsite
     under pep-web-xml to allow easy processing of one archive type using
     the --sub option
