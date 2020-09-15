@@ -72,3 +72,9 @@ Common Invocation Examples:
   S3 is set up with subfolders _PEPArchive, _PEPCurrent, _PEPFree, _PEPOffsite
     under pep-web-xml to allow easy processing of one archive type using
     the --sub option
+
+# Status
+## Current
+The program is tested as far as running on a PC and accessing S3, Solr, and RDS remotely (it still needs testing running on AWS).  It currently supports all OPAS Server compatible setups of Solr and MySQL or RDS databases. 
+## Future
+It's planned to be able to also load data from a local disk drive on a stand-alone PC (e.g., Windows PC), simply by changing localsecrets settings.  
