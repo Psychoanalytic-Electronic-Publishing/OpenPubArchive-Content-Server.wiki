@@ -9,3 +9,7 @@ While the software that's part of this project is open source, the content any i
 The goal is to build a server, written in Python and based on the Apache Solr search engine. It will have a RESTful API, so that various clients can be written, which may be modules in this project or separate projects.
 
 The server will permit the upload of documents in XML as a core format. (A starting list of fields import to project sponsor PEP, from their DTD, can be seen [[here|PEP Search Schema]]). The server will convert to HTML on the fly or plain text using XSLT style sheets. 
+
+# Change log:
+
+- [[here|OPAS CHANGELOG.md]])
