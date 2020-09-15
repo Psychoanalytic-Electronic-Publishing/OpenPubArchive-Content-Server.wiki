@@ -2,7 +2,6 @@
 (maintained at https://github.com/Psychoanalytic-Electronic-Publishing/OpenPubArchive-Content-Server/wiki/CHANGELOG.md)
 
 **In Progress** solrAWSLoader/solrXMLWebLoad changes
-   - Moved the citation count routines from solrXMLWebLoad to the updateSolrViewData program so that citation counts can be updated along with  the views data on a weekly basis.
    - Presearch field function in progress, which returns more information than search-in-field but can be used similarly.  The idea is to build a matrix of rules where they can be evaluated against one another rather than the current hierarchical rule SmartSearch.
 
 NOTE: this program was tested running from my local PC, accessing S3 remotely.  It has not been tested running from AWS.  Hopefully, it will not only run well, but a heck of a lot faster.  It took 45 minutes to upload 4000 documents remotely from S3 to the Psybrarian version of the server.
