@@ -10,6 +10,15 @@
 
 NOTE: this program was tested running from my local PC, accessing S3 remotely.  It has not been tested running from AWS.  Hopefully, it will not only run well, but a heck of a lot faster.  It took 45 minutes to upload 4000 documents remotely from S3 to the Psybrarian version of the server.
 
+**2020.0915**
+- /v2/Documents/Glossary
+   - Removed extra parameters left in during 0912 code fix
+   - Changed name of path parameter to be a little more generic
+   - Fixed path parameter description to broaden beyond ID
+   - Changed query to at least partly work around case sensitivity issue (the fields are string, and are case sensitive)
+      - if the data in the field is all uppercase, or lowercase, you can enter any case and it will match
+      - if the data in the field is mixed case, you need to use the exact same case.
+
 **2020.0913**
 - Removing unused imports and commented code
 - Cleaning up and moving more error messages to errorMessages
