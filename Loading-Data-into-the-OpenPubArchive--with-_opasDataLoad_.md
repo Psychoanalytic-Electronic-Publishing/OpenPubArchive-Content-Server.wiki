@@ -1,10 +1,10 @@
-# Loading Data into the OpenPubArchive - opasDataLoad
-## Introduction
-OPAS - Open Publications-Archive Software - Document, Authors, and References Core Loader
+# Introduction
 
-Load articles into the Docs, Authors, and Glossary Solr cores and
-load article information and bibliography entries into a MySQL database
-(RDS or MySQL) as configured in localsecrets).
+The repository includes a program for loading data into the default (PEP-based) schema.
+
+This program loads articles into the Docs, Authors, and Glossary Solr cores and
+loads article information and bibliography entries into the MySQL database
+(RDS or MySQL) as setup/configured in localsecrets).
 
 This data loader is specific to PEP Data and Bibliography schemas but can 
 serve as a model or framework for other schema loaders.
@@ -12,10 +12,6 @@ serve as a model or framework for other schema loaders.
 Example Invocation:
 
         $ python opasDataLoader.py
-
-        Use -h for help on arguments.
-        
-        (Requires Python 3.7)
         
 Important option choices:
  -a          Force update of files (otherwise, only updated when the data is newer)
