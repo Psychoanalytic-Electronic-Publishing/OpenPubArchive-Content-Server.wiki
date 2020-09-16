@@ -23,14 +23,9 @@ serve as a model or framework for other schema loaders.
 
 # Version History
 
-**2020.0915**
-- Support for local data (PC drive) as source (tested only under Windows 10)
-- Issue on PC:
-   - Watchtower complains it can't write to AWS logs.
+See OpasDataLoader change log
 
-**2020.0914**
-- First version, support for AWS S3 data source
-
+https://github.com/Psychoanalytic-Electronic-Publishing/OpenPubArchive-Content-Server/wiki/opasDataLoad-CHANGELOG.MD
 
 # Setup
 
