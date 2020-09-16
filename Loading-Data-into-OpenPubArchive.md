@@ -21,6 +21,17 @@ This can be overridden using the -d option on invocation.
 This data loader is specific to PEP Data and Bibliography schemas but can 
 serve as a model or framework for other schema loaders.
 
+# Version History
+
+**2020.0915**
+- Support for local data (PC drive) as source (tested only under Windows 10)
+- Issue on PC:
+   - Watchtower complains it can't write to AWS logs.
+
+**2020.0914**
+- First version, support for AWS S3 data source
+
+
 # Setup
 
 The program is installed as part of the OPAS server respository files.  The program requires several OPAS libraries in folder _lib_.
