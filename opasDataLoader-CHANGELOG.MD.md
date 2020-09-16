@@ -1,10 +1,10 @@
-## Running Changelog of the opasDataLoad source data load program
+## Running Changelog of the opasDataLoader source data load program
 
-(maintained at https://github.com/Psychoanalytic-Electronic-Publishing/OpenPubArchive-Content-Server/wiki/opasDataLoad-CHANGELOG.MD)
+(maintained at https://github.com/Psychoanalytic-Electronic-Publishing/OpenPubArchive-Content-Server/wiki/opasDataLoader-CHANGELOG.MD)
 
 Note that the OpenPubArchive Server code change log is here: https://github.com/Psychoanalytic-Electronic-Publishing/OpenPubArchive-Content-Server/wiki/CHANGELOG.md)
 
-**In Progress** solrAWSLoader/solrXMLWebLoad changes
+**In Progress** opasDataLoader/solrXMLWebLoad changes
 
 **2020.0915**
 - Support for local data (PC drive) as source (tested only under Windows 10)
