@@ -2,6 +2,8 @@
 
 (maintained at https://github.com/Psychoanalytic-Electronic-Publishing/OpenPubArchive-Content-Server/wiki/opasDataLoad-CHANGELOG.MD)
 
+Note that the OpenPubArchive Server code change log is here: https://github.com/Psychoanalytic-Electronic-Publishing/OpenPubArchive-Content-Server/wiki/CHANGELOG.md)
+
 **In Progress** solrAWSLoader/solrXMLWebLoad changes
 
 **2020.0915**
