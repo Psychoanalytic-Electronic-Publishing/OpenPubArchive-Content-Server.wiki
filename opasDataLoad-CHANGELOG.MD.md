@@ -1,6 +1,6 @@
 ## Running Changelog of the solrDataLoad source data load program
 
-(maintained at https://github.com/Psychoanalytic-Electronic-Publishing/OpenPubArchive-Content-Server/wiki/solrDataLoad-CHANGELOG.MD)
+(maintained at https://github.com/Psychoanalytic-Electronic-Publishing/OpenPubArchive-Content-Server/wiki/opasDataLoad-CHANGELOG.MD)
 
 **In Progress** solrAWSLoader/solrXMLWebLoad changes
 
