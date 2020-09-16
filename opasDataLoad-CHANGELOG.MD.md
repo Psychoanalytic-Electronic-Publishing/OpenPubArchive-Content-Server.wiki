@@ -1,4 +1,4 @@
-## Running Changelog of the solrDataLoad source data load program
+## Running Changelog of the opasDataLoad source data load program
 
 (maintained at https://github.com/Psychoanalytic-Electronic-Publishing/OpenPubArchive-Content-Server/wiki/opasDataLoad-CHANGELOG.MD)
 
