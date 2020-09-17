@@ -2,11 +2,22 @@ This documentation is hosted at: https://github.com/Psychoanalytic-Electronic-Pu
 
 # Introduction
 
-The repository includes a program for loading data into the default (PEP-based) schema, _opasDataLoader_
+There are two parts to the data load:
+  - Loading the main data into cores: Docs, Authors, and Glossary*
+  - Updating the Docs core with statistical data
+   
+  (*Note: The old References core is no longer used, it's replaced by RDS for that function).
 
-This program loads articles into the Docs, Authors, and Glossary Solr cores and
+The repository includes two programs for loading data and updating statistical data into the default (PEP-based) cores: 
+  - loader: opasDataLoader.py
+      - This program loads articles into the Docs, Authors, and Glossary Solr cores and
 loads article information and bibliography entries into the MySQL database
 (RDS or MySQL).
+
+  - updater: updateSolrViewData.py 
+      - This program updates the statistical data in the records of the Docs core.  The statistical data is collected in the MySQL database in RDS.
+          - view count data
+          - citation count data 
 
 The setup of the cores and MySQL database are configured in localsecrets.  The settings are 
 as configured (shared) with the OPAS Server. 
