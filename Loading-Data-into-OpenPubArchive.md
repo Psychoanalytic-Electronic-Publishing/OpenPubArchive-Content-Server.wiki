@@ -46,7 +46,7 @@ https://github.com/Psychoanalytic-Electronic-Publishing/OpenPubArchive-Content-S
 These programs are installed as part of the OPAS server respository files.  They require several OPAS libraries in folder _lib_.
 Like OPAS, it requires Python 3.7 or later.
 
-# Example Invocations
+# Invocation
 
         $ python opasDataLoader.py
         $ python opasDataUpdateStat.py
@@ -78,14 +78,14 @@ Most useful option choices:
 
 ```
 
-# Invocation Examples
+# Example Invocations
 
 PEP's S3 storage is setup with a XML root folder as pep-web-xml.  There are four subfolders which reflect the collections of the data set:
 ```
-  _PEPArchive
-  _PEPCurrent
-  _PEPFree
-  _PEPOffsite
+  _PEPArchive  (articles which are not embargoed, require a subscription to read full-text)
+  _PEPCurrent  (articles which are embargoed)
+  _PEPFree     (articles which are available full-text without a subscription)
+  _PEPOffsite  (articles can be in a search result set, but can't be shown.  Instead a link to the original source is provided)
 ```
   Force Update all files from the root and down (default, set in localsecrets, pep-web-xml)
 
