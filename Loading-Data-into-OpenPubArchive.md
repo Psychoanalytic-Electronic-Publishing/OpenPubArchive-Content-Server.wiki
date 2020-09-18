@@ -89,42 +89,50 @@ PEP's S3 storage is setup with a XML root folder as pep-web-xml.  There are four
 
 # Example Invocations
 
-  Force Update all files from the root and down (default, set in localsecrets, pep-web-xml)
+  Force Update all files from the root and down (default, set in localsecrets, pep-web-xml), and don't prompt for confirmation of settings:
 
-     python opasDataLoader.py -a --nocheck
+     $ python opasDataLoader.py -a --nocheck
 
   Starting two runs, one running the file list forward, the other backward.
   As long as you don't use option -a, when they cross, they will skip over any input files done by the other. 
   Of course, you can generalize this to even more instances.
 
-     python opasDataLoader.py 
-     python opasDataLoader.py --reverse
+     $ python opasDataLoader.py 
+     $ python opasDataLoader.py --reverse
+
+  Run the updater to add both citations and document views data
+
+     $ python opasDataUpdateStat.py --all
+
+  Run the updater to add just the new document views data
+
+     $ python opasDataUpdateStat.py
 
   Add new files and update any changed files for _PEPCurrent
 
-     python opasDataLoader.py --sub _PEPCurrent
+     $ python opasDataLoader.py --sub _PEPCurrent
 
   Force update all of _PEPCurrent
 
-     python opasDataLoader.py -a --sub _PEPCurrent
+     $ python opasDataLoader.py -a --sub _PEPCurrent
 
   Add new files and update any changed files for a particular journal (IJP in this case)
 
-     python opasDataLoader.py --sub _PEPCurrent/IJP
+     $ python opasDataLoader.py --sub _PEPCurrent/IJP
 
   Force update all files for a particular journal
 
-     python opasDataLoader.py -a --sub _PEPCurrent/IJP
+     $ python opasDataLoader.py -a --sub _PEPCurrent/IJP
 
   Update all files that are newer in S3 than what's in Solr
 
-     python opasDataLoader.py
+     $ python opasDataLoader.py
 
   Update one file if newer than in Solr:
 
-     python opasDataLoader.py --key AIM.076.0309A --sub _PEPCurrent
+     $ python opasDataLoader.py --key AIM.076.0309A --sub _PEPCurrent
 
   Force Update one file:
 
-     python opasDataLoader.py -a --key AIM.076.0309A --sub _PEPCurrent
+     $ python opasDataLoader.py -a --key AIM.076.0309A --sub _PEPCurrent
 
