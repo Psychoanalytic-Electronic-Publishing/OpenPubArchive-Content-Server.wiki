@@ -53,14 +53,14 @@ Like OPAS, it requires Python 3.7 or later.
         
 Most useful option choices:
 ```
-**_Common options_**
+** Common options **
   -l LOGLEVEL, --loglevel=LOGLEVEL          Level at which events should be logged (DEBUG, INFO, WARNING, ERROR)
   -h, --help                                Show this help message and exit
 
-**_opasDataUpdateStat only_**
- -all                   Update both citation and views [without this, only views are updated]
+** opasDataUpdateStat only **
+ -all                                       Update both citation and views [without this, only views are updated]
 
-**_opasDataLoader only_**
+** opasDataLoader only **
   -a, --allfiles                            Option to force all files to be updated on the
                                             specified cores.
   --nocheck                                 Don't prompt whether to proceed.
@@ -78,7 +78,7 @@ Most useful option choices:
 
 ```
 
-# PEP Common Invocation Examples
+# Invocation Examples
 
 PEP's S3 storage is setup with a XML root folder as pep-web-xml.  There are four subfolders which reflect the collections of the data set:
 ```
