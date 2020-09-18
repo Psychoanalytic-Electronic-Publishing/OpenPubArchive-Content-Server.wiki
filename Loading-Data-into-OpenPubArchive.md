@@ -80,12 +80,10 @@ Most useful option choices:
 # PEP's Data Set
 
 PEP's S3 storage is setup with a XML root folder as pep-web-xml.  There are four subfolders which reflect the collections of the data set:
-```
-  _PEPArchive  (articles which are not embargoed, require a subscription to read full-text)
-  _PEPCurrent  (articles which are embargoed)
-  _PEPFree     (articles which are available full-text without a subscription)
-  _PEPOffsite  (articles can be in a search result set, but can't be shown.  Instead a link to the original source is provided)
-```
+  - _PEPArchive               `    =    articles which are not embargoed, require a subscription to read full-text`
+  - _PEPCurrent               `    =    articles which are embargoed for 3-5 years`
+  - _PEPFree                  `    =    articles which are available full-text without a subscription`
+  - _PEPOffsite               `    =    articles can be in a search result set, but can't be shown.  Instead a link to the original source is provided`
 
 **IMPORTANT NOTE:  Moving files from one set to the other changes the access implied.**
 
