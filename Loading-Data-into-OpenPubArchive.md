@@ -14,7 +14,7 @@ The repository includes two programs for loading data and updating statistical d
 loads article information and bibliography entries into the MySQL database
 (RDS or MySQL).
 
-  - updater: updateSolrViewData.py 
+  - updater: opasDataUpdateStat.py 
       - This program updates the statistical data in the records of the Docs core.  The statistical data is collected in the MySQL database in RDS.
           - view count data
           - citation count data 
@@ -38,53 +38,46 @@ See OpasDataLoader change log
 
 https://github.com/Psychoanalytic-Electronic-Publishing/OpenPubArchive-Content-Server/wiki/opasDataLoad-CHANGELOG.MD
 
+See opasDataUpdateStat change log
+
+https://github.com/Psychoanalytic-Electronic-Publishing/OpenPubArchive-Content-Server/wiki/opasDataUpdateStat-CHANGELOG.MD
+
 # Setup
 
-The program is installed as part of the OPAS server respository files.  The program requires several OPAS libraries in folder _lib_.
+These programs are installed as part of the OPAS server respository files.  They require several OPAS libraries in folder _lib_.
 Like OPAS, it requires Python 3.7 or later.
 
 # Example Invocations
 
         $ python opasDataLoader.py
+        $ python opasDataUpdateStat.py
         
 Most useful option choices:
 ```
- -a                     Force update of files (otherwise, only updated when the data is newer)
- --sub subfolder/path   Start with this subfolder of the root (can add sublevels to that)
- --key                  Do just one file with the specified PEP locator (e.g., --key AIM.076.0309A)
- --nocheck              Don't prompt whether to proceed after showing setting/option choices
- --resetcores           Reset all the cores (clear all data).  Does not clear the SQL database.
-
-```
-
-Full Set of Options
-```
-Options:
-  --version                                 Show program's version number and exit
+**_Common options_**
+  -l LOGLEVEL, --loglevel=LOGLEVEL          Level at which events should be logged (DEBUG, INFO, WARNING, ERROR)
   -h, --help                                Show this help message and exit
+
+**_opasDataUpdateStat only_**
+ -all                   Update both citation and views [without this, only views are updated]
+
+**_opasDataLoader only_**
   -a, --allfiles                            Option to force all files to be updated on the
-                                             specified cores.
-  --after=CREATED_AFTER                     Load files created or modifed after this datetime (use
-                                                                                YYYY-MM-DD format).
-  -d ROOTFOLDER, --dataroot=ROOTFOLDER      Root folder path where input data is located
+                                            specified cores.
+  --nocheck                                 Don't prompt whether to proceed.
+  --sub subfolder/path                      Start with this subfolder of the root (can add sublevels to that)
+  --key                                     Do just one file with the specified PEP locator (e.g., --key AIM.076.0309A)
+  --resetcores                              Reset all the cores (clear all data).  Does not clear the SQL database.
   --key=FILE_KEY                            Key for a single file to process, e.g., AIM.076.0269A.
                                             Use in conjunction with --sub for faster processing of
                                             single files on AWS
-  -l LOGLEVEL, --loglevel=LOGLEVEL          Level at which events should be logged (DEBUG, INFO,
-  --logfile=LOGFILE                         Logfile name with full path where events should be logged
-  --nocheck                                 Don't prompt whether to proceed.
-  --pw=HTTPPASSWORD                         Password for the server
+  -d ROOTFOLDER, --dataroot=ROOTFOLDER      Root folder path where input data is located
   -r, --reverse                             Whether to run the files selected in reverse
   --resetcore                               reset the data in the selected cores (author core is
                                             reset with the fulltext core).
-  --sub=SUBFOLDER                           Sub folder of root folder specified via -d to process
-  --test                                    Run Doctests
-  --userid=HTTPUSERID                       UserID for the server
   --verbose                                 Display detailed status and operational timing info as load
-                                            progresses.
+
 ```
-
-
 
 # PEP Common Invocation Examples
 
@@ -122,8 +115,3 @@ PEP's S3 storage is setup with a XML root folder as pep-web-xml.  There are four
 
      python opasDataLoader.py -a --key AIM.076.0309A --sub _PEPCurrent
 
-# Status
-## Current
-The program is tested as far as running on a PC and accessing S3, Solr, and RDS remotely (it still needs testing running on AWS).  It currently supports all OPAS Server compatible setups of Solr and MySQL or RDS databases. 
-## Future
-It's planned to be able to also load data from a local disk drive on a stand-alone PC (e.g., Windows PC), simply by changing localsecrets settings.  
