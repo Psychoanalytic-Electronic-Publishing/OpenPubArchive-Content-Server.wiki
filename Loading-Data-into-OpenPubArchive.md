@@ -100,11 +100,19 @@ PEP's S3 storage is setup with a XML root folder as pep-web-xml.  There are four
      python opasDataLoader.py 
      python opasDataLoader.py --reverse
 
-  Update all of _PEPCurrent
+  Add new files and update any changed files for _PEPCurrent
+
+     python opasDataLoader.py --sub _PEPCurrent
+
+  Force update all of _PEPCurrent
 
      python opasDataLoader.py -a --sub _PEPCurrent
 
-  Update files for a particular journal
+  Add new files and update any changed files for a particular journal (IJP in this case)
+
+     python opasDataLoader.py --sub _PEPCurrent/IJP
+
+  Force update all files for a particular journal
 
      python opasDataLoader.py -a --sub _PEPCurrent/IJP
 
@@ -112,7 +120,11 @@ PEP's S3 storage is setup with a XML root folder as pep-web-xml.  There are four
 
      python opasDataLoader.py
 
-  Update one file:
+  Update one file if newer than in Solr:
+
+     python opasDataLoader.py --key AIM.076.0309A --sub _PEPCurrent
+
+  Force Update one file:
 
      python opasDataLoader.py -a --key AIM.076.0309A --sub _PEPCurrent
 
