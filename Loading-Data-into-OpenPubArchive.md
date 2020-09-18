@@ -6,20 +6,19 @@ There are two parts to the data load:
   - Loading the main data into cores: Docs, Authors, and Glossary*
   - Updating the Docs core with statistical data
    
-  (*Note: The old References core is no longer used, it's replaced by RDS for that function).
+  (*Note: The old References core is no longer used, it's replaced by RDS/MySQL for that function).
 
 The repository includes two programs for loading data and updating statistical data into the default (PEP-based) cores: 
   - loader: opasDataLoader.py
       - This program loads articles into the Docs, Authors, and Glossary Solr cores and
-loads article information and bibliography entries into the MySQL database
-(RDS or MySQL).
+loads the article table and the bibliography tables in the RDS/MySQL database Opascentral.  These tables, along with the session info tables, are used for later statistical cross-tabs that are then used to update the fields in Solr via the opasDataUpdateStat program described below.
 
   - updater: opasDataUpdateStat.py 
       - This program updates the statistical data in the records of the Docs core.  The statistical data is collected in the MySQL database in RDS.
           - view count data
           - citation count data 
 
-The setup of the cores and MySQL database are configured in localsecrets.  The settings are 
+The setup of the cores and RDS database are configured in localsecrets.  The settings are 
 as configured (shared) with the OPAS Server. 
 
 If the server settings in localsecrets specifies an `S3_KEY`, and credentials in `S3_SECRET`, then _AWS S3_ is used as the data source.
