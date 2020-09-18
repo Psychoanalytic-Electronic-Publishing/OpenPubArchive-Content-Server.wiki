@@ -75,10 +75,9 @@ Most useful option choices:
   --resetcore                               reset the data in the selected cores (author core is
                                             reset with the fulltext core).
   --verbose                                 Display detailed status and operational timing info as load
-
 ```
 
-# Example Invocations
+# PEP's Data Set
 
 PEP's S3 storage is setup with a XML root folder as pep-web-xml.  There are four subfolders which reflect the collections of the data set:
 ```
@@ -87,6 +86,11 @@ PEP's S3 storage is setup with a XML root folder as pep-web-xml.  There are four
   _PEPFree     (articles which are available full-text without a subscription)
   _PEPOffsite  (articles can be in a search result set, but can't be shown.  Instead a link to the original source is provided)
 ```
+
+**IMPORTANT NOTE:  Moving files from one set to the other changes the access implied.**
+
+# Example Invocations
+
   Force Update all files from the root and down (default, set in localsecrets, pep-web-xml)
 
      python opasDataLoader.py -a --nocheck
