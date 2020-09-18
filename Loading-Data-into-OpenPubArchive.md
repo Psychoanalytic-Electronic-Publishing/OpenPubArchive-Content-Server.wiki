@@ -55,7 +55,7 @@ Most useful option choices:
 ```
 ** Common options **
   -l LOGLEVEL, --loglevel=LOGLEVEL          Level at which events should be logged (DEBUG, INFO, WARNING, ERROR)
-  -h, --help                                Show this help message and exit
+  -h, --help                                Show option choices and a help message, and exit
 
 ** opasDataUpdateStat only **
  -all                                       Update both citation and views [without this, only views are updated]
