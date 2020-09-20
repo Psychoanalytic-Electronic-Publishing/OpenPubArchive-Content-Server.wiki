@@ -8,10 +8,12 @@ Note that the OpenPubArchive Server code change log is here: https://github.com/
 NOTE: this program was tested running from my local PC, accessing S3 remotely.  It has not been tested running from AWS.  Hopefully, it will not only run well, but a heck of a lot faster.  It took 45 minutes to upload 4000 documents remotely from S3 to the Psybrarian version of the server.
 
 **In Progress** opasDataLoader/solrXMLWebLoad changes
+- TBD
 
 **2020.0917**
 - Watchtower removed.
 - Logging changed to stderr
+- solrXMLWebLoad deprecated
 
 **2020.0915**
 - Support for local data (PC drive) as source (tested only under Windows 10)
