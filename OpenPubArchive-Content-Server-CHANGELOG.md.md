@@ -10,6 +10,9 @@
 - Clarified endpoint description strings 
 - Changed download procedure for mostcited and most viewed to grab data from the db instead (much quicker).  But when asking for non-downloads, it still uses the Solr instance, so that other data can be requested as well, like abstract, and all typical documentListItem data.
 - Deprecated solrXMLWebLoad in favor of the new AWS centric (but supporting local) programs
+- Removed deprecated functions:
+  - From opasCentralDB
+     - authenticate_user_product_request
 
 **2020.0915**
 - /v2/Documents/Glossary
