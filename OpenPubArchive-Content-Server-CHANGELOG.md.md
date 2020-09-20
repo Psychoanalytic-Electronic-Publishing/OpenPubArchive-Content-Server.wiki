@@ -1,10 +1,17 @@
 ## Running Changelog of the OPAS server Code 
 (maintained at https://github.com/Psychoanalytic-Electronic-Publishing/OpenPubArchive-Content-Server/wiki/CHANGELOG.md)
 
-**In Progress** solrAWSLoader/solrXMLWebLoad changes
+**In Progress** 
    - Presearch field function in progress, which returns more information than search-in-field but can be used similarly.  The idea is to build a matrix of rules where they can be evaluated against one another rather than the current hierarchical rule SmartSearch.
+   
 
 NOTE: this program was tested running from my local PC, accessing S3 remotely.  It has not been tested running from AWS.  Hopefully, it will not only run well, but a heck of a lot faster.  It took 45 minutes to upload 4000 documents remotely from S3 to the Psybrarian version of the server.
+
+**2020.0920**
+- New endpoint: /v2/Database/WhoCitedThis (rather than embedding a link in the returned code as the existing system does, the client can add an icon to the document title area, which calls this and will return documents..OR it could be added as a Infocard.  Need to discuss.
+- Bug fixed where if highlighting wasn't requested, kwiclist was (sometimes?) filled with the entire document
+- Clarified endpoint description strings 
+- Changed download procedure for mostcited and most viewed to grab data from the db instead (much quicker).  But when asking for non-downloads, it still uses the Solr instance, so that other data can be requested as well, like abstract, and all typical documentListItem data.
 
 **2020.0915**
 - /v2/Documents/Glossary
