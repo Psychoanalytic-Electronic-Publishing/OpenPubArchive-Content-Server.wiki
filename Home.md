@@ -12,4 +12,4 @@ The server will permit the upload of documents in XML as a core format. (A start
 
 # Change log:
 
-- [[OPAS CHANGELOG.md|OPAS CHANGELOG.md]]
+- [[OpenPubArchive-Content-Server-CHANGELOG.md |OpenPubArchive-Content-Server-CHANGELOG.md]]
