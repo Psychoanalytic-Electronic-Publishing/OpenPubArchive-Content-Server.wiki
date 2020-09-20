@@ -9,7 +9,7 @@ NOTE: this program was tested running from my local PC, accessing S3 remotely.  
 
 **In Progress** opasDataLoader/solrXMLWebLoad changes
 
-**2020.0918**
+**2020.0917**
 - Watchtower removed.
 - Logging changed to stderr
 
