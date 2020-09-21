@@ -13,6 +13,7 @@
 - Removed deprecated functions:
   - From opasCentralDB
      - authenticate_user_product_request
+     - get_subscription_access
 
 **2020.0915**
 - /v2/Documents/Glossary
