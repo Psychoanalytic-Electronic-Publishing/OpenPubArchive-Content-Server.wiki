@@ -3,6 +3,10 @@
 
 **In Progress** 
    - Presearch field function in progress, which returns more information than search-in-field but can be used similarly.  The idea is to build a matrix of rules where they can be evaluated against one another rather than the current hierarchical rule SmartSearch.
+
+**2020.0921**
+- Updated MostCited and MostViewed parameters for clarity
+- More code and constants Cleanup
    
 **2020.0920**
 - New endpoint: /v2/Database/WhoCitedThis (rather than embedding a link in the returned code as the existing system does, the client can add an icon to the document title area, which calls this and will return documents..OR it could be added as a Infocard.  Need to discuss.
