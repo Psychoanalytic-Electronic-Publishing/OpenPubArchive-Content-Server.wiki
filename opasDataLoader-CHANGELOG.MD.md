@@ -10,6 +10,9 @@ NOTE: this program was tested running from my local PC, accessing S3 remotely.  
 **In Progress** opasDataLoader/solrXMLWebLoad changes
 - TBD
 
+**2020.0923**
+- New schema fields added for tracking graphics, counting figures and tables.  Now being loaded via opasDataLoader
+
 **2020.0917**
 - Watchtower removed.
 - Logging changed to stderr
