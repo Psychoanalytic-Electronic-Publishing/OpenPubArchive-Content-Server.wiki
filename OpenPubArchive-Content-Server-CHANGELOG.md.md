@@ -4,6 +4,10 @@
 **In Progress** 
    - Presearch field function in progress, which returns more information than search-in-field but can be used similarly.  The idea is to build a matrix of rules where they can be evaluated against one another rather than the current hierarchical rule SmartSearch.
 
+**2020.0923** 
+- Added a lot of information on the Solr database load numbers to the SessionStatus endpoint, towards the point of automating what we post annually with a database update.
+- **SCHEMA CHANGE**: Added a list of graphic files and counts of figures and tables, so that these may be reported as well, and these may be searched for interesting meta searches of the database
+
 **2020.0921**
 - Updated MostCited and MostViewed parameters for clarity
 - More code and constants Cleanup
