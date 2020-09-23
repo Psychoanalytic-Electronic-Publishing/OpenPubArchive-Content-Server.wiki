@@ -11,7 +11,7 @@ NOTE: this program was tested running from my local PC, accessing S3 remotely.  
 - TBD
 
 **2020.0923**
-- New schema fields added for tracking graphics, counting figures and tables.  Now being loaded via opasDataLoader
+- New schema fields added for tracking graphics, counting figures and tables.  Now being loaded via opasDataLoader  (changes are in opasSolrLoadSupport)
 
 **2020.0917**
 - Watchtower removed.
