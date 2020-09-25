@@ -4,6 +4,12 @@
 **In Progress** 
    - Presearch field function in progress, which returns more information than search-in-field but can be used similarly.  The idea is to build a matrix of rules where they can be evaluated against one another rather than the current hierarchical rule SmartSearch.
 
+**2020.0924**
+- Added moreinfo parameter to status, and added new fields
+- Solr schema optimizations, including removing indexing and storage from many string fields which are included via docvalues declaration anyway.
+- See opasDataLoader for fixes applied to that and opasDataUpdateStat which just had a progress display change
+- More cleanup of messages.
+
 **2020.0923** 
 - Added a lot of information on the Solr database load numbers to the SessionStatus endpoint, towards the point of automating what we post annually with a database update.
 - **SCHEMA CHANGE**: Added a list of graphic files and counts of figures and tables, so that these may be reported as well, and these may be searched for interesting meta searches of the database.  This also means there was a change to opasDataLoader to provide this data.
