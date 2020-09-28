@@ -4,6 +4,39 @@
 **In Progress** 
    - Presearch field function in progress, which returns more information than search-in-field but can be used similarly.  The idea is to build a matrix of rules where they can be evaluated against one another rather than the current hierarchical rule SmartSearch.
 
+**2020.0927**
+- Changed the way sort works...
+   - Use one of the "keys" in spec to specify sort
+   - If a key isn't used, but the sort parameter isn't None, then assume it's a valid schema-based sort request, and pass through to Solr
+
+```
+SORT_BIBLIOGRAPHIC = "art_authors_mast {0}, art_year {0}, art_title {0}"
+SORT_YEAR = "art_year {0}"
+SORT_AUTHOR = "art_authors_mast {0}"
+SORT_TITLE = "art_title {0}"
+SORT_SOURCE = "art_sourcetitlefull {0}"
+SORT_CITATIONS = "art_cited_5 {0}"
+SORT_VIEWS = "art_views_last6mos {0}"
+SORT_TOC = "art_sourcetitleabbr {0}, art_year {0}, art_iss {0}, art_pgrg {0}"
+SORT_SCORE = "score {0}"
+
+# Keys for above
+PREDEFINED_SORTS = {
+    "bibliographic": (SORT_BIBLIOGRAPHIC, "asc"),
+    "year":(SORT_YEAR, "desc"),
+    "author":(SORT_AUTHOR, "asc"),
+    "title":(SORT_TITLE, "asc"),
+    "source":(SORT_SOURCE, "asc"),
+    "citations":(SORT_CITATIONS, "desc"),
+    "views":(SORT_VIEWS, "desc"),
+    "toc":(SORT_TOC, "asc"),
+    "score":(SORT_SCORE, "desc"),
+    # legacy/historical naming for sorts
+    "citecount":(SORT_CITATIONS, "desc"), 
+    "rank":(SORT_SCORE, "desc"), 
+    }
+
+
 **2020.0924**
 - Added moreinfo parameter to status, and added new fields
 - Solr schema optimizations, including removing indexing and storage from many string fields which are included via docvalues declaration anyway.
