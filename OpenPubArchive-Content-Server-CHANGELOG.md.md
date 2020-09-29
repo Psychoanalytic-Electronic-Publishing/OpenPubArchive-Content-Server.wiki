@@ -6,11 +6,12 @@
    - Working on splitting fulltext1 query parameter input to fields and loading qtermlist with it, so can try a replacement for text search.
    - Working on removing extra functionality not needed--will start to purge login feature soon.
 
-**2020.0929**
+**2020.0929.1**
 - fixed bug in flexfilesystem call for images with outdated argument path instead of root
 - added support for booleans in startyear query param to support client facet year ranges or'd together
 - XML format requests weren't being honored due to not passing the format request to the "bottom" of the call hierarchy
 - Fix to format of client-session and client-request parameters (I had used underscore last night)
+- Fix to propagate highlight limit throughout, which was causing some problems in other endpoints due to the behavior of fastapi when calling an endpoint directly.
 
 **2020.0928**
 - Added highlightlimit to /v2/Database/SearchParagraphs/, @GET /v2/Database/Search/, and @POST /v2/Database/Search/.  Set it to 0 to turn off highlight returns, and to a positive number to set the number of returned items.  Otherwise, you get the default max (5)
