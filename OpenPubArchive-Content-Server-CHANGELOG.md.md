@@ -46,7 +46,9 @@ PREDEFINED_SORTS = {
 ```
 
 **2020.0924**
-- Added moreinfo parameter to status, and added new fields
+- Added moreinfo parameter to status, and added new fields. 
+  - Idea is to give a quick view of what's in the current database.
+  - Returns journal by journal counts, and the blurb PEP adds each year concerning the data size.
 - Solr schema optimizations, including removing indexing and storage from many string fields which are included via docvalues declaration anyway.
 - See opasDataLoader for fixes applied to that and opasDataUpdateStat which just had a progress display change
 - More cleanup of messages.
