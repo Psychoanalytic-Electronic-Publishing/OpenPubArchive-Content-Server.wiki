@@ -9,7 +9,8 @@
 **2020.0929**
 - fixed bug in flexfilesystem call for images with outdated argument path instead of root
 - added support for booleans in startyear query param to support client facet year ranges or'd together
-- ** IN PROGRESS**
+- XML format requests weren't being honored due to not passing the format request to the "bottom" of the call hierarchy
+- Fix to format of client-session and client-request parameters (I had used underscore last night)
 
 **2020.0928**
 - Added highlightlimit to /v2/Database/SearchParagraphs/, @GET /v2/Database/Search/, and @POST /v2/Database/Search/.  Set it to 0 to turn off highlight returns, and to a positive number to set the number of returned items.  Otherwise, you get the default max (5)
