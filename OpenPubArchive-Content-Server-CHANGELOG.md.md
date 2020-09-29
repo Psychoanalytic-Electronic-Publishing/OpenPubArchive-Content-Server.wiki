@@ -3,6 +3,14 @@
 
 **In Progress** 
    - Presearch field function in progress, which returns more information than search-in-field but can be used similarly.  The idea is to build a matrix of rules where they can be evaluated against one another rather than the current hierarchical rule SmartSearch.
+   - Working on splitting fulltext1 query parameter input to fields and loading qtermlist with it, so can try a replacement for text search.
+   - Working on removing extra functionality not needed--will start to purge login feature soon.
+
+**2020.0929**
+- Fixed bug where an error in the downloads endpoint returned documentListItem records to the filename instead of throwing an error (and returning no filename).
+- Changed client-session and client-id per request to check query parameters and then cookies for client-session and client-id until found (or not).  Doc still shows header for this, but it will check the others if not found.
+- Fixed some new errors in constants (and tests) regarding sort field naming
+
 
 **2020.0927**
 - Changed the way sort works...
