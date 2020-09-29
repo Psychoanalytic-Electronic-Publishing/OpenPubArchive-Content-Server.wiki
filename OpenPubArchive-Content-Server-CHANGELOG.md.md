@@ -6,7 +6,7 @@
    - Working on splitting fulltext1 query parameter input to fields and loading qtermlist with it, so can try a replacement for text search.
    - Working on removing extra functionality not needed--will start to purge login feature soon.
 
-**2020.0929**
+**2020.0928**
 - Added highlightlimit to /v2/Database/SearchParagraphs/, @GET /v2/Database/Search/, and @POST /v2/Database/Search/.  Set it to 0 to turn off highlight returns, and to a positive number to set the number of returned items.  Otherwise, you get the default max (5)
 - Fixed bug where an error in the downloads endpoint returned documentListItem records to the filename instead of throwing an error (and returning no filename).
 - Changed client-session and client-id per request to check query parameters and then cookies for client-session and client-id until found (or not).  Doc still shows header for this, but it will check the others if not found.
