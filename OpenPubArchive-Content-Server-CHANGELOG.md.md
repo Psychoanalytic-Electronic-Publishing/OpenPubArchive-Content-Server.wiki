@@ -6,6 +6,10 @@
    - Working on splitting fulltext1 query parameter input to fields and loading qtermlist with it, so can try a replacement for text search.
    - Working on removing extra functionality not needed--will start to purge login feature soon.
 
+**2020.0929.2**
+- Added reason info to PaDS permit call
+- Update author field query inout when OR is used (which come in without parens) to add parens to handle terms (authors) with multiple words.  These need to be in parens for Solr syntax to work properly.  (This comes in with the client app filtering via facets, when multiple authors are selected).
+
 **2020.0929.1**
 - fixed bug in flexfilesystem call for images with outdated argument path instead of root
 - added support for booleans in startyear query param to support client facet year ranges or'd together
