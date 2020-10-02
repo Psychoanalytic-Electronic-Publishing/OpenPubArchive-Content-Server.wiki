@@ -5,6 +5,7 @@
    - Presearch field function in progress, which returns more information than search-in-field but can be used similarly.  The idea is to build a matrix of rules where they can be evaluated against one another rather than the current hierarchical rule SmartSearch.
    - Working on splitting fulltext1 query parameter input to fields and loading qtermlist with it, so can try a replacement for text search.
    - Working on removing extra functionality not needed--will start to purge login feature soon.
+   - Generalize the auth module...a bit less PaDS specific at least in naming, so another module could be substituted for a different system.
 
 **2020.1001.1**
    - Removed internal authorization and user code and replaced with auth via PaDS.  Now unused tables can be removed, but haven't been removed from RDS yet.  Likely there is still some cleanup here needed.  Also: the code currently doesn't support going from a nonlogged-in user to a logged in user, with the same session code.  Instead, a new session code is assigned.
