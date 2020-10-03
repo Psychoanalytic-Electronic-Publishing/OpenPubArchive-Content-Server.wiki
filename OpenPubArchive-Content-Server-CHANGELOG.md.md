@@ -7,6 +7,42 @@
    - Working on removing extra functionality not needed--will start to purge login feature soon.
    - Generalize the auth module...a bit less PaDS specific at least in naming, so another module could be substituted for a different system.
 
+**2020.1003.1**
+   - Fixed issue [#63](../../issues/63) with sorting (Solr doesn't sort properly on tokenized--full-text indexed--fields) by updating the docs schema with string fields (custom, string_lc fields) corresponding to the desired indexed fields.  The sort templates are now defined as:
+```
+# specify fields for sort, the variable allows ASC and DESC to be varied during calls.
+SORT_BIBLIOGRAPHIC = "art_authors_citation_str {0}, art_year {0}, art_title_str {0}"
+SORT_YEAR = "art_year {0}"
+SORT_AUTHOR = "art_authors_citation_str {0}"
+SORT_TITLE = "art_title_str {0}"
+SORT_SOURCE = "art_sourcetitlefull_str {0}"
+SORT_CITATIONS = "art_cited_5 {0}"
+SORT_VIEWS = "art_views_last6mos {0}"
+SORT_TOC = "art_sourcetitlefull_str {0}, art_year {0}, art_iss {0}, art_pgrg {0}"
+SORT_SCORE = "score {0}"
+```
+To use these simply specify, in the API sort field, the corresponding key name in PREDEFINED_SORTS, and an optional direction (or you'll get the default shown in the PREDEFINED_SORTS list):
+
+e.g., `bibliographic asc`
+or 
+`bibliographic desc`
+
+```
+PREDEFINED_SORTS = {
+    "bibliographic": (SORT_BIBLIOGRAPHIC, "asc"),
+    "year":(SORT_YEAR, "desc"),
+    "author":(SORT_AUTHOR, "asc"),
+    "title":(SORT_TITLE, "asc"),
+    "source":(SORT_SOURCE, "asc"),
+    "citations":(SORT_CITATIONS, "desc"),
+    "views":(SORT_VIEWS, "desc"),
+    "toc":(SORT_TOC, "asc"),
+    "score":(SORT_SCORE, "desc"),
+    # legacy/historical naming for sorts
+    "citecount":(SORT_CITATIONS, "desc"), 
+    "rank":(SORT_SCORE, "desc"), 
+    }
+```
 **2020.1001.1**
    - Removed internal authorization and user code and replaced with auth via PaDS.  Now unused tables can be removed, but haven't been removed from RDS yet.  Likely there is still some cleanup here needed.  Also: the code currently doesn't support going from a nonlogged-in user to a logged in user, with the same session code.  Instead, a new session code is assigned.
 
