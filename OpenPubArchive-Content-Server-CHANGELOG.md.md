@@ -7,6 +7,12 @@
    - Working on removing extra functionality not needed--will start to purge login feature soon.
    - Generalize the auth module...a bit less PaDS specific at least in naming, so another module could be substituted for a different system.
 
+**2020.1007.1**
+- Added v2/api/status for Beanstalk Heartbeat check
+- Further reduction (and debugging) of PaDS integration.  Still want to change module and call names to generalize this.
+- Another pass at cleaning up tests ... had missed some
+- All tests pass; checked with Postman as well.
+
 **2020.1003.1**
    - Fixed issue [#63](../../issues/63) with sorting (Solr doesn't sort properly on tokenized--full-text indexed--fields) by updating the docs schema with string fields (custom, string_lc fields) corresponding to the desired indexed fields.  The sort templates are now defined as:
 ```
