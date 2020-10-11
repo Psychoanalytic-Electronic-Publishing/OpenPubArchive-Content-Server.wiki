@@ -7,6 +7,15 @@
    - Working on removing extra functionality not needed--will start to purge login feature soon.
    - Generalize the auth module...a bit less PaDS specific at least in naming, so another module could be substituted for a different system.
 
+**2020.1010.1**
+- Removed all v1 functionality (with apologies to PEP-Easy!)
+- Fixed authorization issues caused 1) by session-id confusion for calls where no client-session was supplied leading the server to generate a new one, and 2) a problem in a new speed optimization I tried
+- XSLT changes to add text based icons from font-awesome instead of graphics
+- XSLT Commented out entity list reference; we'll have to see if it's necessary.  It was causing problems due to periods of unavailability of the server; I downloaded the entire set and we can set it up on AWS to load locally instead.
+- Removed client-session and client-id header parameters from calls that don't need them (they can still be added to the header, but this makes it clear where they are actually used.
+- Added timing to a few endpoints (e.g., Search) where the time is logged, so we can watch for decreased speed; should perhaps record in database for long term use.
+
+
 **2020.1007.1**
 - Added v2/api/status for Beanstalk Heartbeat check
 - Further reduction (and debugging) of PaDS integration.  Still want to change module and call names to generalize this.
