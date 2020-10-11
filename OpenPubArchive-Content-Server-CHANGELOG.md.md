@@ -7,6 +7,11 @@
    - Working on removing extra functionality not needed--will start to purge login feature soon.
    - Generalize the auth module...a bit less PaDS specific at least in naming, so another module could be substituted for a different system.
 
+**2020.1011.1**
+- Restored the login functionality to the server directly, which saves the client-session in a cookie (it was removed while debugging the session issue from the client.  
+- set uvicorn to log only warnings and above which should make the constant polling of api-status less of a problem (those were being sent by Elasticsearch heartbeat watchdog, and logged as all Endpoints were logged by Uvicorn in info mode, at the rate of 3 per minute which would 'push away' the real log entries, even at this lowered rate (the original was even more often).
+- Left in the client-session debugging code though just to see how it goes over the next week
+
 **2020.1010.1**
 - Removed all v1 functionality (with apologies to PEP-Easy!)
 - Fixed authorization issues caused 1) by session-id confusion for calls where no client-session was supplied leading the server to generate a new one, and 2) a problem in a new speed optimization I tried
