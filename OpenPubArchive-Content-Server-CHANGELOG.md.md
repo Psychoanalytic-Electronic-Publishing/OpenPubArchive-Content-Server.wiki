@@ -7,11 +7,18 @@
    - Working on removing extra functionality not needed--will start to purge login feature soon.
    - Generalize the auth module...a bit less PaDS specific at least in naming, so another module could be substituted for a different system.
 
+**2020.1012.1**
+- Moved verify_header from  opasAPISupportLib to opasDocPermissions
+- Logout now deletes opasConfig.OPASSESSIONID cookie
+- Reduced logging by moving some to logging.debug, and removed some print debug statements.
+- included client_id in some of the messages to help identify the source
+- added client 4 for use by tests
+- removed defunct string_to_list function
+
 **2020.1011.1**
 - Restored the login functionality to the server directly, which saves the client-session in a cookie (it was removed while debugging the session issue from the client.  
 - set uvicorn to log only warnings and above which should make the constant polling of api-status less of a problem (those were being sent by Elasticsearch heartbeat watchdog, and logged as all Endpoints were logged by Uvicorn in info mode, at the rate of 3 per minute which would 'push away' the real log entries, even at this lowered rate (the original was even more often).
 - The session-endpoint table no longer uses a foreign key to enforce matching session ids to the session table.  It was too much of a problem for now, with the new session id management and it's not really necessary.  
-
 - Left in the client-session debugging code though just to see how it goes over the next week
 
 **2020.1010.1**
