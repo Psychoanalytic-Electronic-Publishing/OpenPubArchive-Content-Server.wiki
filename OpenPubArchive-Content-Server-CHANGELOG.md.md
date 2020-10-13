@@ -7,6 +7,11 @@
    - Working on removing extra functionality not needed--will start to purge login feature soon.
    - Generalize the auth module...a bit less PaDS specific at least in naming, so another module could be substituted for a different system.
 
+**2020.1012.2**
+- Added /v2/Admin/LogLevel endpoint to change logging level dynamically.  
+- Added endpoint logging function with parameters allowing tracing endpoints called in the log
+- Moved endpoint end timing to a shared function
+
 **2020.1012.1**
 - Moved verify_header from  opasAPISupportLib to opasDocPermissions
 - Logout now deletes opasConfig.OPASSESSIONID cookie
@@ -15,7 +20,6 @@
 - added client 4 for use by tests
 - removed defunct string_to_list function
 - fixed transformation of image align to <img alt="" style="center" ... which was generating errors on PDF conversion.
-
 
 **2020.1011.1**
 - Restored the login functionality to the server directly, which saves the client-session in a cookie (it was removed while debugging the session issue from the client.  
