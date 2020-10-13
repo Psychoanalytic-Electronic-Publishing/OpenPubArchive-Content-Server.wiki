@@ -14,6 +14,8 @@
 - included client_id in some of the messages to help identify the source
 - added client 4 for use by tests
 - removed defunct string_to_list function
+- fixed transformation of image align to <img alt="" style="center" ... which was generating errors on PDF conversion.
+
 
 **2020.1011.1**
 - Restored the login functionality to the server directly, which saves the client-session in a cookie (it was removed while debugging the session issue from the client.  
