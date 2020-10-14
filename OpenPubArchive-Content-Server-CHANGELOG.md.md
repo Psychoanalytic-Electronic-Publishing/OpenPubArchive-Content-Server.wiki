@@ -2,6 +2,8 @@
 (maintained at https://github.com/Psychoanalytic-Electronic-Publishing/OpenPubArchive-Content-Server/wiki/CHANGELOG.md)
 
 **In Progress** 
+   - Considered making the HTML output markers call-configurable, but the current markers are nicely numbered, so it seems to be better to keep and let the client change as needed when the data is returned.
+
    - Presearch field function in progress, which returns more information than search-in-field but can be used similarly.  The idea is to build a matrix of rules where they can be evaluated against one another rather than the current hierarchical rule SmartSearch.
    - Working on splitting fulltext1 query parameter input to fields and loading qtermlist with it, so can try a replacement for text search.
    - Working on removing extra functionality not needed--will start to purge login feature soon.
@@ -10,7 +12,6 @@
 **2020.1014.1**
 - Changed /v2/Documents/Document parameters limit and offset, which were really being used, in overloaded fashion, as pagelimit and pageoffset, respectively.  However, when using search, if limit and offset were part of the complete query string used there, there would be unintended consequences.  So it's better to use the more specific names.
 - v2/Documents/Document XML formatted returns were using the same HTML span hit markers that HTML return was using.  However, since the markers are unlikely to be valid in the DTD, this behavior was changed to the default markers used in Solr, opasConfig.HITMARKERSTART and opasConfig.HITMARKEREND (default to #@@@ and @@@#).  The client can then change these as needed.
-- Considered making the HTML output markers call-configurable, but the current markers are nicely numbered, so it seems to be better to keep and let the client change as needed when the data is returned.
 - documentListItem.term and documentListItem.termCount are now populated with the number of hits marked in the FULL-TEXT document (not results returned in non-full-text returned searches)
 - fixed exception in xmlparse which was preventing textonly from being returned in full-text.  Note that textonly also returns hits tagged with the markers set in opasConfig
 
