@@ -14,6 +14,7 @@
 - v2/Documents/Document XML formatted returns were using the same HTML span hit markers that HTML return was using.  However, since the markers are unlikely to be valid in the DTD, this behavior was changed to the default markers used in Solr, opasConfig.HITMARKERSTART and opasConfig.HITMARKEREND (default to #@@@ and @@@#).  The client can then change these as needed.
 - documentListItem.term and documentListItem.termCount are now populated with the number of hits marked in the FULL-TEXT document (not results returned in non-full-text returned searches). Note this is done by simply counting hitmarkers, which in solr's return, is actually greater than the number of clauses matched.
 - fixed exception in xmlparse which was preventing textonly from being returned in full-text.  Note that textonly also returns hits tagged with the markers set in opasConfig
+- Tested bad session-id to PaDS, get a 500 error back, so I set it up to retry once without session id. 
 
 **2020.1013.4**
 - Fixed two parameter names in parse_search_query_parameters which were changed for readability at some point...but unforunately, they can't be changed, they have to match the endpoint parameters in Search in order to use the direct mapping of the search string to the parse_search_query_parameters function, which then maps them to a solrQuery model that can be used to search. Parameter names changed back to their original names.  This was required for resubmission of the search to /v2/Documents/Document to display search hits in the full-text.
