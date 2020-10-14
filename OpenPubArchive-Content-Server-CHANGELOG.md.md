@@ -12,7 +12,7 @@
 - Changed /v2/Documents/Document parameters limit and offset, which were really being used, in overloaded fashion, as pagelimit and pageoffset, respectively.  However, when using search, if limit and offset were part of the complete query string used there, there would be unintended consequences.  So it's better to use the more specific names.
    - Fixed a bug whereby if pagelimit (was limit) were greater than the number of pages, the return would be only one page!
 - v2/Documents/Document XML formatted returns were using the same HTML span hit markers that HTML return was using.  However, since the markers are unlikely to be valid in the DTD, this behavior was changed to the default markers used in Solr, opasConfig.HITMARKERSTART and opasConfig.HITMARKEREND (default to #@@@ and @@@#).  The client can then change these as needed.
-- documentListItem.term and documentListItem.termCount are now populated with the number of hits marked in the FULL-TEXT document (not results returned in non-full-text returned searches)
+- documentListItem.term and documentListItem.termCount are now populated with the number of hits marked in the FULL-TEXT document (not results returned in non-full-text returned searches). Note this is done by simply counting hitmarkers, which in solr's return, is actually greater than the number of clauses matched.
 - fixed exception in xmlparse which was preventing textonly from being returned in full-text.  Note that textonly also returns hits tagged with the markers set in opasConfig
 
 **2020.1013.4**
