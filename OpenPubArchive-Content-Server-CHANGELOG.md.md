@@ -2,8 +2,7 @@
 (maintained at https://github.com/Psychoanalytic-Electronic-Publishing/OpenPubArchive-Content-Server/wiki/CHANGELOG.md)
 
 **In Progress** 
-   - Considered making the HTML output markers call-configurable, but the current markers are nicely numbered, so it seems to be better to keep and let the client change as needed when the data is returned.
-
+   - Considered making the HTML output markers call-configurable, but the current markers are nicely numbered, so it seems to be better to keep and let the client change as needed when the data is returned.  
    - Presearch field function in progress, which returns more information than search-in-field but can be used similarly.  The idea is to build a matrix of rules where they can be evaluated against one another rather than the current hierarchical rule SmartSearch.
    - Working on splitting fulltext1 query parameter input to fields and loading qtermlist with it, so can try a replacement for text search.
    - Working on removing extra functionality not needed--will start to purge login feature soon.
