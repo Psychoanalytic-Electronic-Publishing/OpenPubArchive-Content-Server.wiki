@@ -8,6 +8,9 @@
    - Working on removing extra functionality not needed--will start to purge login feature soon.
    - Generalize the auth module...a bit less PaDS specific at least in naming, so another module could be substituted for a different system.
 
+**2020.1018.1**
+- changed defaults for parameter MoreThan for endpoints MoreThanXXX to 0.   
+
 **2020.1014.1**
 - Changed /v2/Documents/Document parameters limit and offset, which were really being used, in overloaded fashion, as pagelimit and pageoffset, respectively.  However, when using search, if limit and offset were part of the complete query string used there, there would be unintended consequences.  So it's better to use the more specific names.
    - Fixed a bug whereby if pagelimit (was limit) were greater than the number of pages, the return would be only one page!
