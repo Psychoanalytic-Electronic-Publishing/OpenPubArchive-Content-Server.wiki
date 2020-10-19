@@ -8,6 +8,9 @@
    - Working on removing extra functionality not needed--will start to purge login feature soon.
    - Generalize the auth module...a bit less PaDS specific at least in naming, so another module could be substituted for a different system.
 
+**2020.1019.2**
+- Pydantic was rejecting saving session info to a sessioninfo model from the DB where username was None...(something that I don't understand in a Python environment and a pain with the validation of models).  In any case, I now test for it in the dict before assigning it to the model, so a validation error does not occur.  This only applies to session database records with a missing username.  I just cleaned those out of Stage...there shouldn't be any new ones, but I will watch for it.
+
 **2020.1019.1**
 - Fixed authorMast return in endpoints matching /v2/Metadata/Contents/.  This was still mapped to art_author_id and that was removed in favor of just keeping art_authors and the plain authors.  However: I am looking into restoring art_author_id in a subsequent schema update, because it's derived from the attribute art_author_id, whereas authors are derived from the XML cdata.  I'm not sure these will always agree and it will be good to be able to compare.
 
