@@ -8,6 +8,9 @@
    - Working on removing extra functionality not needed--will start to purge login feature soon.
    - Generalize the auth module...a bit less PaDS specific at least in naming, so another module could be substituted for a different system.
 
+**2020.1019.1**
+- Fixed authorMast return in endpoints matching /v2/Metadata/Contents/.  This was still mapped to art_author_id and that was removed in favor of just keeping art_authors and the plain authors.  However: I am looking into restoring art_author_id in a subsequent schema update, because it's derived from the attribute art_author_id, whereas authors are derived from the XML cdata.  I'm not sure these will always agree and it will be good to be able to compare.
+
 **2020.1018.1**
 - changed defaults for parameter MoreThan for endpoints MostXXX to 0.   
 
