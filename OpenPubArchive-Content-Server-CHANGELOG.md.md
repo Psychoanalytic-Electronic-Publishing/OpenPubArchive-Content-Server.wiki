@@ -9,7 +9,7 @@
    - Generalize the auth module...a bit less PaDS specific at least in naming, so another module could be substituted for a different system.
 
 **2020.1018.1**
-- changed defaults for parameter MoreThan for endpoints MoreThanXXX to 0.   
+- changed defaults for parameter MoreThan for endpoints MostXXX to 0.   
 
 **2020.1014.1**
 - Changed /v2/Documents/Document parameters limit and offset, which were really being used, in overloaded fashion, as pagelimit and pageoffset, respectively.  However, when using search, if limit and offset were part of the complete query string used there, there would be unintended consequences.  So it's better to use the more specific names.
