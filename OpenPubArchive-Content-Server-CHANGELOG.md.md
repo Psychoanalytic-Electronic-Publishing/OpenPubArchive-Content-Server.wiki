@@ -2,11 +2,11 @@
 (maintained at https://github.com/Psychoanalytic-Electronic-Publishing/OpenPubArchive-Content-Server/wiki/CHANGELOG.md)
 
 **In Progress** 
-   - Considered making the HTML output markers call-configurable, but the current markers are nicely numbered, so it seems to be better to keep and let the client change as needed when the data is returned.  
    - Presearch field function in progress, which returns more information than search-in-field but can be used similarly.  The idea is to build a matrix of rules where they can be evaluated against one another rather than the current hierarchical rule SmartSearch.
-   - Working on splitting fulltext1 query parameter input to fields and loading qtermlist with it, so can try a replacement for text search.
-   - Working on removing extra functionality not needed--will start to purge login feature soon.
-   - Generalize the auth module...a bit less PaDS specific at least in naming, so another module could be substituted for a different system.
+
+** TODO **
+- split fulltext1 query parameter input to fields and loading qtermlist with it, so can try a replacement for text search.
+- Generalize the auth module...a bit less PaDS specific at least in naming, so another module could be substituted for a different system.
 
 **2020.1019.3**
 - Added some logging to detect PaDS conflicts where the session shows a subscription, but PaDS turns down access for the document; separated tests and setup testing so unittest suite could test the online code as well, depending on localsecret settings.
@@ -66,6 +66,7 @@
 - XSLT Commented out entity list reference; we'll have to see if it's necessary.  It was causing problems due to periods of unavailability of the server; I downloaded the entire set and we can set it up on AWS to load locally instead.
 - Removed client-session and client-id header parameters from calls that don't need them (they can still be added to the header, but this makes it clear where they are actually used.
 - Added timing to a few endpoints (e.g., Search) where the time is logged, so we can watch for decreased speed; should perhaps record in database for long term use.
+- (Note): Considered making the HTML output markers call-configurable, but the current markers are nicely numbered, so it seems to be better to keep and let the client change as needed when the data is returned.  
 
 
 **2020.1007.1**
