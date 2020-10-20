@@ -8,6 +8,11 @@
 - split fulltext1 query parameter input to fields and loading qtermlist with it, so can try a replacement for text search.
 - Generalize the auth module...a bit less PaDS specific at least in naming, so another module could be substituted for a different system.
 
+**2020.1020.1**
+- Removed Opas log report, since we're using cloudwatch now for log access
+- Fixed crash/bug in report generation--problem simply column mismatch for header with actual view, since the views were changed to get rid of some columns. Updated columns in header; moved user-id back to front of columns in the session-log and document-view reports.  Crash was in panda library which handles CSV conversion.
+- Fixed (still unused) client-id label (changed from client_id) in dict for tracking api-keys (until it seems right to do so from already-in-place table in database.)
+
 **2020.1019.3**
 - Added some logging to detect PaDS conflicts where the session shows a subscription, but PaDS turns down access for the document; separated tests and setup testing so unittest suite could test the online code as well, depending on localsecret settings.
 - Forgot to change ver in main, so still shows 2020.1019.2
