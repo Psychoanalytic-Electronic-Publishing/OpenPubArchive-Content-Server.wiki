@@ -8,6 +8,10 @@
    - Working on removing extra functionality not needed--will start to purge login feature soon.
    - Generalize the auth module...a bit less PaDS specific at least in naming, so another module could be substituted for a different system.
 
+**2020.1019.3**
+- Added some logging to detect PaDS conflicts where the session shows a subscription, but PaDS turns down access for the document; separated tests and setup testing so unittest suite could test the online code as well, depending on localsecret settings.
+- Forgot to change ver in main, so still shows 2020.1019.2
+
 **2020.1019.2**
 - Pydantic was rejecting saving session info to a sessioninfo model from the DB where username was None...(something that I don't understand in a Python environment and a pain with the validation of models).  In any case, I now test for it in the dict before assigning it to the model, so a validation error does not occur.  This only applies to session database records with a missing username.  I just cleaned those out of Stage...there shouldn't be any new ones, but I will watch for it.
 
