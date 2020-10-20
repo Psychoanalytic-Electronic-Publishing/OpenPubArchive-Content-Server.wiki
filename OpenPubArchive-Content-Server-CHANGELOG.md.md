@@ -11,6 +11,7 @@
 **2020.1020.2**
 - Fix error in SmartSearch using the new proximity workaround where single quotes around the proximate terms was not being recognized by Solr...it requires double quotes.
 - Add timing to Documents/Document/v2 to evaluate speed
+- Removed passthrough of PaDS document permissions when we have failed permits--these are not good user messages.  Logged instead.
 - Changed more logger calls to Debug level
 
 **2020.1020.1**
