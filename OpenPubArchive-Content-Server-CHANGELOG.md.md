@@ -11,6 +11,7 @@
 **2020.1020.1**
 - Removed Opas log report, since we're using cloudwatch now for log access
 - Fixed crash/bug in report generation--problem simply column mismatch for header with actual view, since the views were changed to get rid of some columns. Updated columns in header; moved user-id back to front of columns in the session-log and document-view reports.  Crash was in panda library which handles CSV conversion.
+- Added new report Document-View-Log in case PaDS wants it since Document-Views (now renamed Document-View-Stat) was a statistical report (counts), not a log.
 - Fixed (still unused) client-id label (changed from client_id) in dict for tracking api-keys (until it seems right to do so from already-in-place table in database.)
 
 **2020.1019.3**
