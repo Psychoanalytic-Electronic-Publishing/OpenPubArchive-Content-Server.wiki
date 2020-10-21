@@ -8,6 +8,10 @@
 - split fulltext1 query parameter input to fields and loading qtermlist with it, so can try a replacement for text search.
 - Generalize the auth module...a bit less PaDS specific at least in naming, so another module could be substituted for a different system.
 
+**2020.1020.3**
+- Enhanced logging to help see if documents are being returned (client shows blank often).
+- Work on better permission messages.
+
 **2020.1020.2**
 - Fix error in SmartSearch using the new proximity workaround where single quotes around the proximate terms was not being recognized by Solr...it requires double quotes.
 - Add timing to Documents/Document/v2 to evaluate speed
