@@ -9,6 +9,7 @@
 - Generalize the auth module...a bit less PaDS specific at least in naming, so another module could be substituted for a different system.
 
 **2020.1021.2**
+- Fix bug in deprecating morethan...this should not be used, use viewcount or citecount instead.  But I had tried not to break existing code, so for the time being, I was copying morethan to the other when not None.  Except the default was 0, so it was never None.  Fixed.  Use viewcount or citecount, but until I actually deprecate, morethan will work and override the companion parameter.
 - Change documentListItem to return art_title instead of art_title_xml...that will get rid of the footnote numbers the client is showing.  But we'll need to watch to see if the clients are expecting XML.
 - Better solr error trapping so pydantic doesn't fail return validation which throws a big uvicorn error
 - Still more logging refinements.
