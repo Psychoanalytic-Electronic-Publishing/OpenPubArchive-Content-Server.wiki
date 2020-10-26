@@ -9,8 +9,12 @@
 - Generalize the auth module...a bit less PaDS specific at least in naming, so another module could be substituted for a different system.
 
 **2020.1026.1**
-- Fix error in opasSolrLoadSupport.py - xpath spec for artsub was incorrect, so art_subtitle_xml field wasn't being loaded with any data; doesn't affect functionality but would affect any smartsearch field specific search in subtitles
-   - to use this field, we will need to do a reload.  So I've also included the schema change to add in the art_ids, from the XML attribute, even though they may actually not be needed.
+- Fix error in opasSolrLoadSupport.py - xpath spec for artsub was incorrect, so art_subtitle_xml field wasn't being loaded with any data; doesn't affect functionality but would affect any smartsearch field specific search in subtitles.  To populate this field, we will need to do a reload.  So it seems a good time to include the schema change to add in the art_author_ids, derived from the XML attribute, even though they may actually not be needed (may be redundant with authors and art_authors, e.g., ("authors":["Cooper, Andrew"],"art_authors":["Cooper, Andrew"],"art_authors_ids":["Cooper, Andrew"],"art_authors_ids_str":"Cooper, Andrew"), but the only way we'll see a difference is if we record the field for later inspection of unique cases.
+
+   - Added to docs schema:
+
+         - `<field name="art_authors_ids" type="string_ci" indexed="true" stored="true" multiValued="true"/>`
+         - `<field name="art_authors_ids_str"  type="string_ci" indexed="true" stored="true" multiValued="false"/>`
 - Add new matchstr field to logs to allow additional filtering of results, in a report dependent way (matchstr defined "generically" and mapped in individual report details.
 - Update api_keys (in localsecrets...via devops not in GIT)
 - Added new TestReports test module to verify test reports working
