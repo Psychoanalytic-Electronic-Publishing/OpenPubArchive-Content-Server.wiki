@@ -8,6 +8,10 @@
 - split fulltext1 query parameter input to fields and loading qtermlist with it, so can try a replacement for text search.
 - Generalize the auth module...a bit less PaDS specific at least in naming, so another module could be substituted for a different system.
 
+**2020.1027.1**
+- Lots of new (temporary) logging to trace permissions
+- A new way of detecting non-authenticated, in Permits request, so we can stop checking PaDS more than once at each endpoint if the user is not logged in.  If they are, then it would need to check all records that aren't covered by a subscription show by the first PaDS permit request
+
 **2020.1026.1**
 - Fix error in opasSolrLoadSupport.py - xpath spec for artsub was incorrect, so art_subtitle_xml field wasn't being loaded with any data; doesn't affect functionality but would affect any smartsearch field specific search in subtitles.  To populate this field, we will need to do a reload.  So it seems a good time to include the schema change to add in the art_author_ids, derived from the XML attribute, even though they may actually not be needed (may be redundant with authors and art_authors, e.g., ("authors":["Cooper, Andrew"],"art_authors":["Cooper, Andrew"],"art_authors_ids":["Cooper, Andrew"],"art_authors_ids_str":"Cooper, Andrew"), but the only way we'll see a difference is if we record the field for later inspection of unique cases.
 
