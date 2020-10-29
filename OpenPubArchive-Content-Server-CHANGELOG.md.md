@@ -7,6 +7,7 @@
 ** TODO **
 - split fulltext1 query parameter input to fields and loading qtermlist with it, so can try a replacement for text search.
 - Generalize the auth module...a bit less PaDS specific at least in naming, so another module could be substituted for a different system.
+- Clean up newly deprecated routines in opasDocPermissions due to changes in **2020.1029.1**
 
 **2020.1029.1**
 - Changed opasDataUpdateStat to use ALL view records each time.  That's necessary for the first load, and it's not a big deal for other loads because there just aren't ever that many "relatively".  If it ends up being slow I can add a switch for the period to base the update on...I was considering if the update didn't occur weekly, the update based on the last week would not be sufficient.
