@@ -8,6 +8,10 @@
 - split fulltext1 query parameter input to fields and loading qtermlist with it, so can try a replacement for text search.
 - Generalize the auth module...a bit less PaDS specific at least in naming, so another module could be substituted for a different system.
 
+**2020.1029.1**
+- Changed opasDataUpdateStat to use ALL view records each time.  That's necessary for the first load, and it's not a big deal for other loads because there just aren't ever that many "relatively".  If it ends up being slow I can add a switch for the period to base the update on...I was considering if the update didn't occur weekly, the update based on the last week would not be sufficient.
+- In the midst of change the opasDocPermissions to gather more data from PaDS for logging.  This makes the session log entries more complete. We'll need to assess whether there's a time impact of that slowing things down unnecessarily, but technically, it should need to call the server less now (except for once on first access, and for full document views, where it always asks permission.
+
 **2020.1027.1**
 - Lots of new (temporary) logging to trace permissions
 - A new way of detecting non-authenticated, in Permits request, so we can stop checking PaDS more than once at each endpoint if the user is not logged in.  If they are, then it would need to check all records that aren't covered by a subscription show by the first PaDS permit request
