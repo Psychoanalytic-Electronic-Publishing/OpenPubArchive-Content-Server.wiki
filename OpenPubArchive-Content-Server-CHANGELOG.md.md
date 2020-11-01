@@ -9,7 +9,7 @@
 - Generalize the auth module...a bit less PaDS specific at least in naming, so another module could be substituted for a different system.
 - Clean up newly deprecated routines in opasDocPermissions due to changes in **2020.1029.1**
 
-**2020.1101.1*8
+**2020.1101.1**
 - Added a flexible "flag" field specialoptions to documents_document_fetch to allow return options to be tweaked during the development phase by the client, without adding endpoint parameters that have to stick around later if we no longer need them.  Currently, the only flag defined is mapped to 1, which is whether to markup the return XML or HTML with glossary term tags, which really take over the return data.  This can make it easier to see the rest of the markup for debugging, and also will reduce the size of the data return, which might be handy later, especially if the user has glossary tagging turned off in the client.  To turn glossary tags off, just set specialoptions to 1.  The next flag setting would be mapped to the bit for 2, then 4, etc. The flags are defined in opasConfig, see "Special Options flag map", or find option opasConfig.OPTION_1_NO_GLOSSARY_MARKUP
 
 **2020.1029.1**
