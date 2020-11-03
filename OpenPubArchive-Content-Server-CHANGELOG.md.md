@@ -9,8 +9,17 @@
 - Generalize the auth module...a bit less PaDS specific at least in naming, so another module could be substituted for a different system.
 - Clean up newly deprecated routines in opasDocPermissions due to changes in **2020.1029.1**
 
+**2020.1101.2**
+- Changed /v2/Documents/Document to record only requests that return /Documents in the Document access log (not abstract-only)
+
 **2020.1101.1**
-- Added a flexible "flag" field specialoptions to documents_document_fetch to allow return options to be tweaked during the development phase by the client, without adding endpoint parameters that have to stick around later if we no longer need them.  Currently, the only flag defined is mapped to 1, which is whether to markup the return XML or HTML with glossary term tags, which really take over the return data.  This can make it easier to see the rest of the markup for debugging, and also will reduce the size of the data return, which might be handy later, especially if the user has glossary tagging turned off in the client.  To turn glossary tags off, just set specialoptions to 1.  The next flag setting would be mapped to the bit for 2, then 4, etc. The flags are defined in opasConfig, see "Special Options flag map", or find option opasConfig.OPTION_1_NO_GLOSSARY_MARKUP
+- Added a flexible "flag" field specialoptions to documents_document_fetch to allow return options to be tweaked during the development phase by the client, without adding endpoint parameters that have to stick around later if we no longer need them.  Use the specialoptions parameter, with an integer representing (flags) to turn on or off experimental features.
+            If the feature is kept, they can be formally parameterized in a later edition.
+            1 = Turn off glossary markup in documents
+            2 = Return basic doclistinfo for any translations of the document (or original language) so
+                they can be listed in a infocard or popup.  Note the original is returned in the list as well whenever there are
+                translations.
+            bitwise & these flags (full reference in opasConfig) together, e.g., 3 selects both options.  
 
 **2020.1029.1**
 - Changed opasDataUpdateStat to use ALL view records each time.  That's necessary for the first load, and it's not a big deal for other loads because there just aren't ever that many "relatively".  If it ends up being slow I can add a switch for the period to base the update on...I was considering if the update didn't occur weekly, the update based on the last week would not be sufficient.
