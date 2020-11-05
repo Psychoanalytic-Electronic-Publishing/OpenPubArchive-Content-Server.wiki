@@ -9,6 +9,9 @@
 - Generalize the auth module...a bit less PaDS specific at least in naming, so another module could be substituted for a different system.
 - Clean up newly deprecated routines in opasDocPermissions due to changes in **2020.1029.1**
 
+**2020.1104.1**
+- Set more routines to async, to see if that helps or hurts performance/reliability, including the two/three initial calls having problems in vivo from a quick succession of calls -- can't replicate that in tests, only seems to happen from the client.  [So far this does seem to help!]
+
 **2020.1101.2**
 - Changed /v2/Documents/Document to record only requests that return /Documents in the Document access log (not abstract-only)
 
