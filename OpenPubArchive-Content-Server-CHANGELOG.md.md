@@ -9,6 +9,9 @@
 - Generalize the auth module...a bit less PaDS specific at least in naming, so another module could be substituted for a different system.
 - Clean up newly deprecated routines in opasDocPermissions due to changes in **2020.1029.1**
 
+**2020.1108.1.Alpha**
+- Due to the problems seen and the need to backtrack, I removed the async directive from many of the calls which had been added in the 1104 version, to see if that is somehow causing problems in PaDS.
+
 **2020.1104.1**
 - Set more routines to async, to see if that helps or hurts performance/reliability, including the two/three initial calls having problems in vivo from a quick succession of calls -- can't replicate that in tests, only seems to happen from the client.  [So far this does seem to help!]
 
