@@ -9,7 +9,18 @@
 - Generalize the auth module...a bit less PaDS specific at least in naming, so another module could be substituted for a different system.
 - Clean up newly deprecated routines in opasDocPermissions due to changes in **2020.1029.1**
 
-**2020.1108.1.Alpha**
+**2020.1110.1**
+- Revisions to abstract return, now all derived from XML with title information there.
+- Fixed XML return so that Abstract is not returned if not logged in and opasConfig.ACCESS_ABSTRACT_RESTRICTION == True
+- Added tests for abstract return in different formats (XML, TEXTONLY, HTML)
+
+**2020.1109.2**
+- Fix error msg when no session id is found...coding error, string included e for exception, but there was no python exception for that case.
+
+**2020.1109.1**
+- Experimental - if ACCESS_ABSTRACT_RESTRICTION is set to True in opasConfig, abstracts are not returned unless the user is authenticated (they don't have to have document access, just be authenticated, i.e., registered). Message in ACCESS_ABSTRACT_RESTRICTED_MESSAGE returned in its place.
+
+**2020.1108.1**
 - Due to the problems seen and the need to backtrack, I removed the async directive from many of the calls which had been added in the 1104 version, to see if that is somehow causing problems in PaDS.
 
 **2020.1104.1**
