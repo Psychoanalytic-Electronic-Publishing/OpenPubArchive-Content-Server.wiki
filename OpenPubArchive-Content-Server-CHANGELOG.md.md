@@ -5,9 +5,10 @@
    - Presearch field function in progress, which returns more information than search-in-field but can be used similarly.  The idea is to build a matrix of rules where they can be evaluated against one another rather than the current hierarchical rule SmartSearch.
 
 ** TODO **
-- split fulltext1 query parameter input to fields and loading qtermlist with it, so can try a replacement for text search.
+- Fix search args to allow Boolean logic, where it doesn't work currently because the client is wrapping the args in proximity 
+
+**2020.1110.2**
 - Generalize the auth module...a bit less PaDS specific at least in naming, so another module could be substituted for a different system.
-- Clean up newly deprecated routines in opasDocPermissions due to changes in **2020.1029.1**
 
 **2020.1110.1**
 - Revisions to abstract return, now all derived from XML with title information there.
