@@ -7,6 +7,16 @@
 ** TODO **
 - Fix search args to allow Boolean logic, where it doesn't work currently because the client is wrapping the args in proximity 
 
+**2020.1116.1**
+- Fixed omission passing offset to Solr in opasAPISupportLib metadata_get_volumes (and thus it was not working in the /v2/Metadata/Volumes/ endpoint.
+- Allow return of individual videos in /v2/Metadata/Videos/ with the new "streams" query parameter set to False (note: default is True for backwards compatibility).  From PEP management's perspective, while streams were meant to emulate journals, they are not interesting from the point of the user interface.  So they prefer the individual video listings over the streams.  (I am using streams rather than video streams because otherwise, videos vs videostreams becomes confusing.)
+
+**2020.1114.1**
+- Added return of instanceCount for /v2/Metadata/Journals/, /v2/Metadata/Videos/, and /v2/Metadata/Books/ This is helpful especially in identifying split books, but the information is also useful to get article counts in each journal, and video counts in each grouping.
+
+**2020.1112.1**
+Change /v2/Documents/Glossary/{termIdentifier}/ to use fields group_name_terms for Group and term_terms for Name type loads respectively. These are copies of the fields group_name and term, but are of type text_simple rather than sring so that subwords are searched correctly (word search instead of string matching).
+
 **2020.1110.2**
 - Generalize the auth module...a bit less PaDS specific at least in naming, so another module could be substituted for a different system.
 
