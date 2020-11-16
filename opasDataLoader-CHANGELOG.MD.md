@@ -4,11 +4,13 @@
 
 Note that the OpenPubArchive Server code change log is here: https://github.com/Psychoanalytic-Electronic-Publishing/OpenPubArchive-Content-Server/wiki/OpenPubArchive-Content-Server-CHANGELOG.md)
 
-
-NOTE: this program was tested running from my local PC, accessing S3 remotely.  It has not been tested running from AWS.  Hopefully, it will not only run well, but a heck of a lot faster.  It took 45 minutes to upload 4000 documents remotely from S3 to the Psybrarian version of the server.
-
 **In Progress** opasDataLoader/solrXMLWebLoad changes
 - TBD
+
+**2020.1112**
+- Add fields to PEPWebGlossary schema (group_name_terms and term_terms) to allow better search since otherwise search is restrictive (main fields are string, good for exact match and wildcards only).  These are text fields.
+- Enhancement on --glossaryonly option.
+   - if you use the --glossaryonly option, then file pattern ZBK.069.* is used by default, so it doesn't have to go through the other files
 
 **2020.0923**
 - New schema fields added for tracking graphics, counting figures and tables.  Now being loaded via opasDataLoader  (changes are in opasSolrLoadSupport)
