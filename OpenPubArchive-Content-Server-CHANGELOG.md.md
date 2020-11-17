@@ -7,6 +7,13 @@
 ** TODO **
 - Fix search args to allow Boolean logic, where it doesn't work currently because the client is wrapping the args in proximity 
 
+**2020.1116.3**
+- Fixed logging of Search Ok params, searchQ was used twice, instead of filterQ for the second output.
+
+**2020.1116.2**
+- Added some missing fields (issue information) to Contents return
+- Changed contents sort order to sort by art_id, since art_year, art_pgrg are strings and won't correctly sort single versus double digit page starts. art_id has 000 leads for precision values.
+
 **2020.1116.1**
 - Fixed omission passing offset to Solr in opasAPISupportLib metadata_get_volumes (and thus it was not working in the /v2/Metadata/Volumes/ endpoint.
 - Allow return of individual videos in /v2/Metadata/Videos/ with the new "streams" query parameter set to False (note: default is True for backwards compatibility).  From PEP management's perspective, while streams were meant to emulate journals, they are not interesting from the point of the user interface.  So they prefer the individual video listings over the streams.  (I am using streams rather than video streams because otherwise, videos vs videostreams becomes confusing.)
