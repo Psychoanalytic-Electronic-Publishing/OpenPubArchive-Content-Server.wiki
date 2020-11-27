@@ -7,6 +7,21 @@
 ** TODO **
 - Fix search args to allow Boolean logic, where it doesn't work currently because the client is wrapping the args in proximity 
 
+**2020.1126.1**
+- Fixed query for fulltext1 to remove proximity search from boolean searches, thereby allowing those to be entered in text fields in the client
+- Validated full-text input to stop sending queries to solr where user types an unbalanced brackets or parens which causes an immediate error for solr.
+- TEMP: Restricted 4 character and less queries, to EXPERIMENT with the effect of stopping the client from sending searches as the user types the first four letters of words, done for the purpose of filling the refine area, usually meaningless. This doesn't solve the problem though...submitted a bug report for the client to change this behavior and instead to send only after the user has paused, typed a space, or left the field.
+
+**2020.1125.2**
+- Fixed <year and >year behavior, it was inclusive.
+- Set OFFSITE journal to inactive in productbase so it would not be listed in the list of journals.  But this may need to be done in the client instead, since this may mean clients can't even get product info on that journal.
+
+**2020.1125.1**
+- Fixed length of text included in hit highlighting...it was too small, and thus results were coming back without KWIC
+
+**2020.1124.3.Alpha.PySolr**
+- First server version based on PySolr middleware rather than Solrpy.  Solrpy was giving periodic connectivity to Solr errors for unexplained reasons.
+
 **2020.1116.3**
 - Fixed logging of Search Ok params, searchQ was used twice, instead of filterQ for the second output.
 
