@@ -4,7 +4,7 @@
 **In Progress** 
    - Presearch field function in progress, which returns more information than search-in-field but can be used similarly.  The idea is to build a matrix of rules where they can be evaluated against one another rather than the current hierarchical rule SmartSearch.
 
-**2020.1202.1** (a few releases rolled into this)
+**2020.1202.1**
 - Fix search args to allow Boolean logic, where it doesn't work currently because the client is wrapping the args in proximity 
 - fixed limit that was too small for the field name (recognizing it) in smartsearch
 - fixed loading code in dealing with a author who has a first name only
