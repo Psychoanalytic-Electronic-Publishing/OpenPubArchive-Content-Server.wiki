@@ -4,8 +4,31 @@
 **In Progress** 
    - Presearch field function in progress, which returns more information than search-in-field but can be used similarly.  The idea is to build a matrix of rules where they can be evaluated against one another rather than the current hierarchical rule SmartSearch.
 
-** TODO **
+**2020.1202.1** (a few releases rolled into this)
 - Fix search args to allow Boolean logic, where it doesn't work currently because the client is wrapping the args in proximity 
+- fixed limit that was too small for the field name (recognizing it) in smartsearch
+- fixed loading code in dealing with a author who has a first name only
+- allow - at the start of a field name in smartsearch, for negation, e.g., -art_sourcetitlefull:* returns any doc without data in that field. There are currently two such records.
+- set code to rename abstract param in search= parameter of document fetch to map to abstract_requested in parse_search_query_parameters (could have renamed abstract_requested throughout to match endpoint abstract params, but I think the shorter name is confusing in purpose, though better for the endpoints.)
+- shortened result smartsearch labels, so they display better in client
+- Added a new test for get document with hits with params to match the url presented by Gavant for client development, to ensure that it works.
+- changed base_plus_endpoint_encoded in unittestconfig to allow a different base to be specified (optional parameter 2)
+
+2020.1201.2.Alpha and 2020.1201.2.Alpha
+- multiple author smartsearch only triggered if first letter of search is uppercase
+- removed more debugging/tracing print statements
+- dropped pysolr from version name, not needed anymore to show diff
+- Removed restriction on query length, in anticipation of client fix to sending partial requests
+- Fixed issue in opasDataLoader where in an exception, an uninitialized variable was in a log statement...(uninit'd because of the exception.
+- Added field to query in test suite so fulltext1 was searching body_xml just as smartsearch does by default.
+
+**2020.1130.1**
+- Fixed boolean searching in fulltext and improved it in smarttext
+- booleans included in proximity sim quotes in fulltext now are executed as booleans, proximity is removed
+- moved smart search functions around for most logical organization
+- updated tests
+- difference between smarttext and fulltext is the latter uses text and the other article body when no field is specified.
+
 
 **2020.1126.1**
 - Fixed query for fulltext1 to remove proximity search from boolean searches, thereby allowing those to be entered in text fields in the client
