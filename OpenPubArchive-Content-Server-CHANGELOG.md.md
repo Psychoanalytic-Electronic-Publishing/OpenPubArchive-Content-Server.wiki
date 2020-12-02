@@ -14,7 +14,7 @@
 - Added a new test for get document with hits with params to match the url presented by Gavant for client development, to ensure that it works.
 - changed base_plus_endpoint_encoded in unittestconfig to allow a different base to be specified (optional parameter 2)
 
-2020.1201.2.Alpha and 2020.1201.2.Alpha
+**2020.1201.2.Alpha** and **2020.1201.2.Alpha**
 - multiple author smartsearch only triggered if first letter of search is uppercase
 - removed more debugging/tracing print statements
 - dropped pysolr from version name, not needed anymore to show diff
