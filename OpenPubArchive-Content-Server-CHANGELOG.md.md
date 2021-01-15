@@ -2,7 +2,94 @@
 (maintained at https://github.com/Psychoanalytic-Electronic-Publishing/OpenPubArchive-Content-Server/wiki/CHANGELOG.md)
 
 **In Progress** 
-   - Presearch field function in progress, which returns more information than search-in-field but can be used similarly.  The idea is to build a matrix of rules where they can be evaluated against one another rather than the current hierarchical rule SmartSearch.
+- Presearch field function in progress, which returns more information than search-in-field but can be used similarly.  The idea is to build a matrix of rules where they can be evaluated against one another rather than the current hierarchical rule SmartSearch.
+
+**Corrected SE Logo per bug report**
+- Psychological was missing from the title.
+
+**2021.0113.2.Alpha**
+- Fix previous search recognition for document viewing
+- Lots of rearranging of document return functionality so we can work on the XML document to improve the hit markup, THEN we convert to other formats.
+
+**2021.0112.2.Alpha**
+- add 'a' to nuisance list
+- version number stays the same 2021.0112.2.Alpha
+- Add removal of nuisance stop words from hits in document; add test to check
+
+**2021.0112.1.Alpha**
+- Fixed issue with Document/Abstract call related to the new DocumentID routine, namely when the DocumentID is incomplete, it needed to use the partial ID instead to bring back multiple abstracts.
+- Moved the code adding the Solr return fields for abstract and full-text to search_text_qs. Search_text previously added the abstract fields via parse_to_query_spec, but that isn't always called, so in some cases, abstracts weren't being returned when they should. Since search_text calls search_text_qs, the addition of the fields to the solr return list are done there instead.
+
+**Update opasDataLoader.py**
+- OpasDataLoader change to allow the log of data updates to be placed in a configurable location. Also includes a temp exception for handling it until the variable is added to localsecrets.
+
+**2021.0109.1.Alpha**
+- Finalize and test implementation of documentID class to check and normalize document IDs. So far used only in document/document and document/abstracts endpoints.
+- Remove some commented out, unused routines...left stubs though to help with redicscovery if they are needed later.
+- updated copyright dates
+- updated tests where move into 2021 changed data return (mostly having to do with cited within 5 year periods. All tests pass.
+
+**2021.0108.1.Alpha**
+- Finished coding of opasgenlib DocumentID class, in order to do a bit of normalization on a DocumentID (locator). Now it accepts less than 4 digits for the page number, and also for volume number, and adds a variant to the page number if needed.
+
+**2021.0104.2.Alpha**
+- Effectively removed all stop words from the docs database, except for "a", just to have one in the file, and because a is a very poor search word! Must fully reindex to be in effect.
+- fixed it so most cited period is in FULL years (otherwise, 1 year period on Jan 5 means only Jan 1-5). Fixed text description of most cited period.
+- Concordance paragraph limitation was set to 1, incorrectly. Changed to 10 (should cover it, but may need to expand more), and there was other code working with only the first match, which was incorrect and thus removed.
+- Added new concordance tests, including one which has a list of rx's.
+- Cleaned up some naming for consistency some parameter ordering for clarity and consistency.
+
+**2021.0104.1.Alpha**
+- Fix regex error in concordance code.
+
+**2020.1230.1.Alpha**
+- art_year was not in the field list in database_get_whats_new, so it was returning None, which was exposed in the client user interface in whats_new. Fixed.
+
+**2020.1220.1.Alpha**
+- Logging of Alpha X_Forwarded_For for diagnostics
+- Noted that client is using parascope, but not with paratext. This is incorrect and was causing a problem stemming from variable renamng...so restored the parameter naming in parse_search_query_parameters to match endpoint names, since args can be passed in dynamically. Specifically, para_textsearch to paratext, and para_scope to parascope. 
+
+**2020.1219.1.Alpha**
+- Fixed default sort order for video listing. Note that sorting by title or art_title doesn't work, you need to sort by a string field, like title_str.
+
+**2020.1216.2.Alpha**
+- Now passing through X_Forwarded_For in PaDS /v1/Authenticate/IP/ calls as well, if it's provided by the caller to Opas
+
+**2020.1215.1.Alpha**
+- If client supplies X-Forwarded-For in header, it's passed verbatim to security system (PaDS for access checks). This permits authentication by the user's IP.
+
+**2020.1213.1.Alpha**
+- Test enhancements and additions
+- More Logging improvements
+
+**2020.1210.1.Alpha**
+- Accept lists or Boolean OR of ranges for citecount and viewcount parameters, which was done to allow the faceting options to be clicked and narrow the range. This is not particularly useful in that context, but it is nice to see the faceted ranges, and for consistency, the checkbox limitation should be allowed.
+- Updated bat file for core configuration schema updates to eliminate drive switching/dependence.
+
+**2020.1209.2.Alpha**
+- Changed the viewcount parameter in all routines other than mostviewed (which goes to the RDS database) to allow range syntax, like used with citecount (except the optional period names are different).
+
+**opasDataLoader ver. 2020.12.08.1**
+- forgot on last push to update version number
+- fixed conf.replace_schema.bat's to stay in local folder to update schema.xml
+
+**2020.1209.1.Alpha**
+- Added exception logging and handling to pySolr query in opasAPISupportLib.documents_get_glossary_entry()
+
+**opasDataLoader ver. 2020.12.08.1**
+- Now includes articles in the updated_issues file, and includes and ID for each so they can be easily linked in the email.
+
+**2020.1208.1.Alpha**
+- Fix problem where deleting field was not error trappped properly, causing a bug/problem for the client when calling.
+- Added first pass at a test file -- testSearchBooleans -- for checking boolean results logically by results.
+
+**OpasDataLoader ver. 2020.12.08**
+- Fixed art_graphic_list in schema to index=true so it can be searched. Main reason for this update.
+- Start of code to produce an updated_issues file updated_issues(datetime).xml if there are updates, so an issue list can be emailed to people on the notification list. But still TODO: the file should include the individual file biblio entries, so the process on the server can easily create a file from it and a template to produce the detailed update report we get now.
+Added now though so we can run a full build to update the data files for the . The update run will be quicker.for just testing the update file creation.
+
+**2020.1203.1.Alpha**
+- Fixed it so that a /Documents/Document request returns data even when the documentID provided doesn't match the search request sent in the search query parameter...previously it returned an error. But in fact, the document exists, the only problem with a non-matching search is that you will get no hits and no hit markup. Previously, this returned an error. Now, it just returns a document without hit markup.
 
 **2020.1202.1**
 - Fix search args to allow Boolean logic, where it doesn't work currently because the client is wrapping the args in proximity 
