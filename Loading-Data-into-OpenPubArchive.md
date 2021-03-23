@@ -12,6 +12,7 @@ The repository includes two programs for loading data and updating statistical d
   - loader: opasDataLoader.py
       - This program loads articles into the Docs, Authors, and Glossary Solr cores and
 loads the article table and the bibliography tables in the RDS/MySQL database Opascentral.  These tables, along with the session info tables, are used for later statistical cross-tabs that are then used to update the fields in Solr via the opasDataUpdateStat program described below.
+      - It also creates an xml list of updatedIssues in a subfolder of the app folder that can be used for sending out update notices.
 
   - updater: opasDataUpdateStat.py 
       - This program updates the statistical data in the records of the Docs core.  The statistical data is collected in the MySQL database in RDS.
