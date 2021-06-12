@@ -1,8 +1,709 @@
-## Running Changelog of the OPAS server Code 
+## Running Changelog of the OPAS server Code
 (maintained at https://github.com/Psychoanalytic-Electronic-Publishing/OpenPubArchive-Content-Server/wiki/CHANGELOG.md)
 
-**In Progress** 
-- Presearch field function in progress, which returns more information than search-in-field but can be used similarly.  The idea is to build a matrix of rules where they can be evaluated against one another rather than the current hierarchical rule SmartSearch.
+2021.0611/v2.1.14
+    Was updating per security recommendations but that exposed incompatibilities in libraries.  Had to revert urllib.  The others look ok.
+    - updated schema documentation
+
+2021.0610/v2.1.13
+    - Build with library updates per Dependabot
+
+2021.0610/v2.1.12
+    - Add session_activity_id field for PaDS reports to distinguish records where the time is exactly the same per James' request
+    - I removed _ from the session_start header field of the session_log report since that was inconsistent with the other fields.
+    - Fixed bug in whats_new full count, it was returning the number of articles, not the number of issues updated.  That also affected full_count_complete.
+
+2021.0609/v2.1.11
+    - testing source clean up
+    - fixed schema_map - was caught in days when we did hierarchy for paragraphs everywhere.  Added/Extended USR2SOLRFIELDNAMEMAP for equivalent names users can use in SmartSearch
+    - Developers can now retrieve some of the subfields like Headings, Dreams, Etc. which were indexed but not stored before, because when we had indexed subparas they could be brought back that way.
+
+2021.0607/v2.1.10
+    - Downgraded log level of issues that tend to flood the logs, hiding more important messages that let me tune the API server better.
+    - Expanded smartsearch to allow schemaMap to define synonyms for fields, which are more user friendly.  Previously, this could only be done by creating additional fields in the schema (copies).  This will let us adjust to more intuitive names with minimal change to the server.
+    - Fix repetitive labels for logging errors and warnings.
+    - Remove unused label for article fields (document field used instead)
+    - Updated some doctest results which now failed because constants or messages had changed.  NOTE: the doctests for smartsearch still  have a bug/fail in that only the first initial is added to author names now, whereas it was both initials before.  Need to bug this if not bugged already.
+    - allow the use of adv:: or solr:: for advanced query, since I've seen both tried.
+    - added tests for the new field synonyms (testSmartSearchAdvanced).  This needs to be expanded still, as a background task.
+
+Jun 7 15:34:29 2021 -0400
+    New Lib and Changes for schema query
+    Added opasSchemaInfolib to allow the fields to be queried from Solr
+
+2021.0606/v2.1.9
+    - I believe PaDS is asking for reports without valid client_id/session info  being sent, causing session_info validation errors.  Protected the calls in opasDocPermissions.
+
+2021.0606/v2.1.8
+    - Added default client_id to opasDocPermissions calls since mapping a client ID of None causes a pydantic validation error.  If None is the client Id call, then it's mapped to NO_CLIENT_ID which is 666.
+    - Added code to allow to test with Gavant modified XSLT (xmlToHtml2021.xslt), which doesn't work here out of the gate.  Needs work, and this infrastructure allows it to be switched in easily (and out)
+    - Removed unused routines:
+        - xml_elem_or_str_to_excerpt
+        - xml_xpath_with_default
+    - Removed tbl (outer layer of table inserts) from original XSLT converters since that was causing attributes to be inserted into output without context, e.g., https://pep-web.rocks/browse/document/ZBK.136.0001A?page=PR0005, shows T001TOCcenterfalse as the first line of the contents.
+
+Author: Leyla Horne <lhorne@gavant.com>
+    Added additional api installation documentation
+
+2021.0603/v2.1.7
+    - Cleanup code, mainly removing some commented out sections and commented out print statements (not all).
+    -Make logging.error messages have a consistent prefix style.  This helps to find these important messages in Cloudwatch.
+    - Changed many prints of errors to opasConfig.LOCAL_TRACE so they don't print on AWS Cloudwatch.  Note that for libraries which had their own verbose controls, I left them as is.
+
+2021.0602/v2.1.6
+    - Add Location label for errors, making it easier to filter it in Cloudwatch (just did about half the error messages for "error" class.  See if it helps before finishing.
+
+2021.0602/v2.1.5
+    - Added more information to OpasCentralLib logging of integrity errors due to foreign keys on production.  Perhaps the session id is not valid?
+
+2021.0601/v2.1.4
+
+    - Fix docstrings in main to display consistently in openapi interface
+    - Separated whatsNew test from Most tests
+    - Set up tests to properly login for /Admin endpoints
+    - Updates to endpoint text in opasConfig
+    - add str function to print ReportTypeEnum
+    - add /AdvancedSearch test
+
+2021.0526/v2.1.3
+    - Removed ngrms from schema, not needed
+    - Continue server code minimization and cleanup (not done yet...)
+
+20210525/02.01.02
+    Bugs
+    - html and xml citeas had pgrg in span for volume.  Corrected,
+    - source_code was being accumulated in analysis in author because it used +=.  Fixed
+    - Error fixed in test test_v2_searchanalysis url was soucecode rather than sourcecode
+    - Renaming some routines for clarity.
+    - Seeing if I can do more consolidation.  Consolidated searchAnalysis Get and Post.  Added a note that Post uses qtermlist whereas Get cannot.  For the most part, maybe all, the PEP client doesn't use the termlist structure and avoids POSTS in favor of GETS.  This works for this call, saving the rest of the duplicated code for post.  Consolidated similar calls for Search and SearchGlossary
+    - Fixed Author search to use wildcards in general.
+
+Author: Neil Shapiro <nrshapiro@gmail.com>
+Update README.md
+
+2021.0521.2.Beta2
+    Logging level change...
+
+2021.0521.1.Beta2
+    Added facetquery parameter to database_search_v2 and other calls.  See testSearchAuthor.py for some URL call examples.
+
+2021.0520.3.Beta2
+    Trying to track down facet problems
+
+2021.0520.2.Beta2
+    - Alternate approach...change quotes sent in author to parens.  Can't test locally, so trying up on stage.
+
+2021.0520.1.Beta2
+    Fix problem with search from clicking on masthead author names from client.  The client submits "" around the author names per https://github.com/Psychoanalytic-Electronic-Publishing/PEP-Web-User-Interface/issues/410, but for the search to succeed, it needs to be removed.
+    The code already tests whether it's an author id, and with this fix now adds a check to be sure the author name is a masthead name.  Still needs to be tested with the larger number of masthead possibilities.
+
+Update README.md
+    A quick but incomplete update...just to bring it from a "preproject" readme to a midproject view.
+
+MasterPEPWebDocsSchema update and loading update
+    - Added art_authors_mast_list_strings to allow checking names in mast order to see if they are authors (each separate)
+    - Added art_authors_mast_list to allow checking names in mast order with wildcards to see if they are authors (each separate)
+
+2021.0519.1.Beta2
+    - Deprecated /v2/Reports endpoint removed...been marked as such for numerous versions, confirmed with PaDS that it's using v2/Admin/Reports
+    - Changed /v2/Sitemap return to return model SiteMapList rather than the sitemapindex it was returning which was hard to evaluate in the Docs as successful return.
+    - Added test for sitemapreports
+    - Added tests for openURL endpoint, and set parameters to a more complete set.
+
+     Reinclude schema.xml files
+    - These are useful for local docker installs, as long as they are kept up to date.
+    - update pydantic to 1.6.2
+     Fix SQL load
+    File cleanup
+    Purge older, sample, test and files no longer used to clean up project folder.
+
+2021.0513.1.Beta2
+    - Fix author field input so wildcards can be used, at least in some cases.  Experimental.  Worked well without wildcards, but a bit crazy not to be able to use them.  So I've tried to detect "safe" cases, where the outer quotes can be removed.
+    - Added code to catch and skip bad records when there's some corruption in solr, like my PC has right now.  Try to handle it gracefully while logging the error.  (I have a partial record there now, which has a lowercase ID, and not a lot of the necessary info,)
+Update Schema to Fields in models.py per Pydantic change
+    - Breaking change in Pydantic with 1.8... changed Schema to Field, and no longer offering the equivalency.  Interesting though--seems to be breaking loading AWS but not my local copy, and both appear to be using 1.6.1 as per requirements.txt.  Trying the upgrade from Schema to Fields to see if that works on AWS now (while still using 1.6.1)
+
+2021.05010.1.Beta2
+    - Some graphics not showing up in client due to case sensitivity of AWS and our callouts not agreeing, which wasn't a problem before.  This version of the server offers a case insensitive /v2/Documents/Image/{imageID}/" option by default, which should fix those.
+    - Although you can opt to turn that off, it does not "turn off" on non-case-sensitive systems like windows.
+
+2021.0506.1.Beta2
+    - Fix problem with related documents...art_qual isn't always applied to the original document, particularly when they are not put out at the same time.  So art_qual:  SS queries now produce an expanded search for art_qual || art_id.
+    - The mechanism was made general, so it can easily be configured for any field to be expanded in opasConfig.
+    - This is no longer showing documents on an older version of the client...it may be the database rebuild, or something I just did.  Will test on Stage.
+
+Update masterPEPWebDocsSchema.xml
+    corrected error: string_ci fields need to be stored and indexed, since they are no longer docvalues (which show even when not marked store in the scheme).  Keep using docvalues for any field that is used for faceting.
+
+Update masterPEPWebDocsSchema.xml
+    fixed comment
+
+Update masterPEPWebDocsSchema.xml
+    Forgot that I could not use string_ci with docvalues=True.  Limited the change to:
+                   art_id
+                    art_qual
+                    art_origrx
+                    art_doi
+                    bk_main_toc_id
+                    bk_series_toc_id
+                    bk_next_id
+                    art_isbn
+                    art_issn
+
+Update masterPEPWebDocsSchema.xml
+    A number of Ids were not set for case insensitive search, but should have been:
+                    art_id
+                    art_qual
+                    art_origrx
+                    art_sourcecode
+                    art_sourcetitleabbr
+                    art_doi
+                    bk_main_toc_id
+                    bk_series_toc_id
+                    bk_next_id
+
+2021.0505.2.Beta2
+
+    - Fixed messages regarding access and embargo, since the client uses these directly.
+    - Found bug: the file_classification field was not always included in the solr results, and thus the default value of "archive" was being assigned.  Changed that to None and added error logging if that's ever true, but more importantly, added file_classification to all return sets!  Worth noting that the data isn't at the para level or below, if there's such a thing, so default to DOCUMENT_ACCESS_DEFAULT as set in opasConfig.
+
+2021.0505.1.Beta
+    - Changed local lists of book series top level codes to opasconfig.BOOK_CODES_ALL
+    - Fixed logging variable name error for non-embargoed no access users (was accessReason, but should have been accessLimitedReason, generates errors as is.
+    - Changed ACCESS_SUMMARY_FORSUBSCRIBERS to full content rather than full-text content, since it applies to videos/video summaries as well
+    - Commented out some debugging statements
+    - Fixed testGetDocumentErrors for problems in definitions
+    - Remove some vestigial functions in opasFileSupport which were previously used to access S3
+
+2021.0504.1.Beta
+    Workaround (test) for Book Metadata return for NLP, ZBK, and IPL codes...which don't have books but the client wants the code for the banner.
+    opasDocPermissions fulltext denied updated added to error logging for debug
+
+2021.0430.1.Beta
+    - Commented out code for omit_abstract option...that's not really an option we can live with
+    - Fixed checking of 401 errors from PaDS
+
+Update testGetDocumentErrors.py
+    Work in progress trying to simulate timeout/session problems
+
+2021.0429.3.Beta
+    - Fixed case where a bad image file (bad name) is picked from the random image queue.  It just picks a new one.
+
+2021.0429.2.Beta
+    - Workaround (hopefully temporary) to detect session timeout or bad session id from PaDS by testing against the ReasonStr they send back.  Here a code would be more future proof.
+    Now matching:
+    resp.ReasonStr == 'Session has not been authenticated'
+
+2021.0429.1.Beta
+    - Added correct message on PaDS archive article rejection (that code was reworked yesterday, and I left out the message)
+    - Added author_mast to author name search to catch when they enter first and last name.  Since none of them go in quoted, this means there will be "extra" hits normally.  For more accuracy, the user could quote it.  This was added because clicking on the mast name no longer worked on stage--not sure why.  I think before it was doing a art_authors_mast search, which for that would be the most accurate.  But I decided it would be better to bring back a few too many in authors than not enough (or none).
+
+2021.0428.2.Beta
+    - Set many of the logs of endpoints to debug only logging.
+
+2021.0428.1.Beta
+    - Clean out some commented code
+    - Added a new Document access type, "TOC", to handle letting anyone read a TOC  style document even if it's in archive and the user isn't permitted to read archive.
+    - opasDocPermissions changes
+    -  Removed dual return, due to relying on documentListItem side effects, now returns models.AccessLimitations, must be copied to documentListItem by caller (also now done).  Note there still are side effects on sessionInfo.
+       - Renamed accessLimitedCurrentContent to accessLimitedClassifiedAsCurrentContent to make it clearer this isn't marking a limitation, but just marking that it is current content.  The prefixes are all accessLimited to keep them together as a group of sorts.  I probably should have made it a subobject, but too late for that now.
+    - Set some "success" logging messages to debug that we don't need cluttering the logs
+    - Full cleanup rework of get_access_limitations to make it clearer by removing redundant code and comments (some of the redundancies were originally meant to make it clearer, but I think shorter is clearer at this point.
+
+2021.0427.2.Beta
+    - Remove confirmed_unauthenticated from session_info, this was used to deal with 401 errors from PaDS, but mainly was a kludgy and incorrect way to do it, which didn't accomplish the purpose of restricting access to the target document.  Removed from the model, the session_info database update, and anywhere it was accessed (commented out for now, will remove in a few updates
+    - TODO - still not removed from the database schema...
+
+2021.0427.1.Beta
+    - Changes to opasDocPermissions and PaDS 401 errors, with some workarounds:
+    - 401 errors also come in if the document is embargoed.
+       - PaDS universal access from TOC means PaDS may allow access for a PEPArchive item even if user does not have access to PEPArchive.  This was simply being logged before, but now it's not logged if documentListItem.docType != "TOC":
+      - separated the non-logged in test into it's own test module since it was interfering with any tests after it now that we're rejecting with 401s.
+
+2021.0425.1.Beta
+    - Corrections to Sitemap function needed to run from Production or Stage
+    - Enhancement of Sitemap URL to allow more settings (useful especially for testing)
+    - Added test for Sitemap generation to unittests for running on localhost, taking advantage of new parameters.
+
+Update opasSiteMap.py
+    Entries ow point to production site https://pep-web.rocks/browse/document/
+    As before, run via opas access point.
+
+2021.0424.4.Beta.UC.Workaround
+    Spaces are apparently not alpha to isalpha, so new method there.
+
+2021.0424.3.Beta.UC.Workaround
+    Now not only must fulltext1 and smarttext be all uppercase, it must also be only alpha to be converted to lowercase.  Without that, one little thing broke so much!
+
+2021.0424.2.Beta.U.C.Workaround
+    (Forgot to save ver name change.  Also, made sure it was called the same in opasQueryHelper comments.  No other changes)
+
+2021.0424.2.Beta.UCWorkaround
+    This build has a simple workaround for a bug I've found that only happens on AWS.  If you submit a fulltext or smarttext query in all uppercase, the server takes a long time and most of the time times out.  Change one letter to lowercase, and it works fine.  This workaround looks for all uppercase in the fulltext1 and smarttext parameters, and if it's all uppercase, converts it to lowercase, since the search result is exactly the same.
+
+    If we can figure this out later we can remove this workaround, but it's functionally the same.  The workaround itself is in check_search_args and marked as such.
+
+2021.0424.1.Beta
+    - Removed () when added by around numeric fields startyear and endyear
+    - Ensured fields that can have AND/OR/NOT are in () in opasQueryHelper parsing
+    - Added some tests for the first case above...should later add more for all such paren cases.
+
+2021.0423.2.Beta
+    - Removed restriction of wildcard in quotes of smartstring, handled later in the processing by adding !complexphrase
+    - Fixed testSmartSearch so complexphrase limit of 1024 is not exceeded.
+    - Tweaks to smartsearch as it was not passing tests due to model, for example matching a name.
+    - AND/OR/NOT in smartsearch must now be caps
+
+2021.0423.1.Beta
+    - inadvertently left smart_search paragraph search disabled in the last build
+    - Added check for fuzzy search in quotes, using workaround of !complexsearch
+
+2021.0421.1.Beta
+    - The system now handles phrase searches and literals with wildcards, by invoking the Solr {!complexphrase} processor.  This works by Boolean expansion so it's possible to get an error if the wildcard makes the result too broad.  Currently, the client just shakes when this happens, I presume because the server is just sending back a generic error without explanation--next I need to look into that and customize it.  But for now this is ok
+    - Added tests for phrase and literal search with wildcards.
+    - in masterPEPWebDocsSchema just rearranged some definitions for exposition, no functional changes.
+
+2021.0419.1.Beta
+    - Small enhancement to Smartsearch to handle a case
+    - New Tests for smartsearch
+    - Added SourceType to schema as another user friendly field to search, same as art_sourcetype
+
+    Get rid of confusing 'txt' files in cores
+    Files with names 'documenting' core use were confusingly named...not needed
+
+2021.0418.1.Beta
+    - Went to fix some functionality/recognition in smartsearch that seemed to get lost.
+    - Broke up smartsearch to add a library to it
+    - added adv:: search to smartsearch.  Note that this has some overlap with just using fields in smartsearch.  Need to consider whether to consolidate.
+    Warning: funny source things happening, may be crosslinked files on my drive in the project...watch this!
+
+Update masterPEPWebDocsSchema.xml
+    Update to add user ADV search easy field names,  Could have done this in the server by mapping names, but creating these equivalents doesn't seem to represents a problem for database size or speed.
+    Eventually, it might be worth dropping the art_ prefix from fields and then then most of these wouldn't be necessary.
+
+opasDataLoader and opasSolrLoadSupport updates to pysolr
+    - addmany was solrpy, should have been updated for pysolr switchover (solr_gloss2 and the other 2's are pysolr).
+    - Cleaned up a few other vestigal code lines that weren't fully updated.
+    - Tested!
+
+Update opasSolrLoadSupport.py
+    In offline books, the two Kohut books had some null data that was causing an exception, since I added in the HTML escape calls a few revisions ago.  I've error trapped these calls now.
+
+opasSolrLoader and Schema update (two meaningful data field additions)
+    -- Added word count!  (And because it was needed for word count, char count without spaces.
+
+   Note: xpath word counts appear to agree with the count using the method I used to populate them in the SQL database, but character counts disagree.
+
+opasSolrLoader and Schema update
+
+   Added count fields to allow searching by certain xml tag counts, for example, the number of keywords (kwds), dreams, quotes, headings, footnotes (ftns), etc.
+
+2021.0413.1.Beta
+    - Main module Error Messages moved to errorMessages and consolidated
+    - Cleanup of unused imports
+
+2021.0412.1
+    Changed parsing of source_code field for search--previously, it tried to accept a source_name as well, if the entry didn't match a known source code.  But that was causing problems if the input included something unexpected, like parentheses around a single code (CPS).
+    So now it only accepts source codes, doesn't check them against known codes and try to "help".  Also, now correctly accepts the list as documented so you don't have to use booleans.
+
+2021.0411.1.Test
+    Removed more info messages in cloudwatch, set to debug mode write.
+
+2021.0410.1.Test
+    - Logging and debugging updates to diagnose file download issues on corporate networks (or anywhere they might occur...otherwise, logs indicate success.
+    - get_fulltext_new removed...function started but not sure why it was and never finished per note: Note: Started 2021-01-14? (actually moved in from opasAPISupport.py, abandon?) to do work on return data other than conversion first, then convert later but currently untested/unused.
+    - Moved some informational messages to debug only to reduce distracting log messages.
+
+2021.0409.2.Beta
+    - reinclude pyPDF2 since Pisa noticed it was no longer loaded
+    - Fix test for image of the day article to accept journal names with - in it.
+    - Separate out test for ANIJP-CHI.  This is currently listed as a 5 year embargo--not sure that's correct, but the test is failing because of that.
+    - More error logging for downloads
+    - Record endpoint call for error downloads.
+    - No longer set confirmed_unauthenticated to true when a document access is rejected by PaDS...it could just be current.  Instead, set it to the opposite of the session_info.authenticated.  Keep an eye on this for the side effects.
+
+Additional Download Logging
+    N/D finding problems downloading articles...I don't see that so added some additional logging to the previous release.
+
+2021.0409.1.Beta
+    - Fix recognition of long journal codes in articleIDs (DocumentIDs) for SmartSearch, PEPTOPAUTHVS was too long for the previous 9 char limit.  Add MAX_JOURNALCODE_LEN configuration in opasConfig, but this is currently only used in SmartSearch.
+
+Update opasPushSettingsToProduction.py
+    Version Number (must not have been saved in the last push)
+
+PushSettingsToProduction 2021.0409.1
+    Update to login which worked before without specific username but didn't when I tried yesterday.  Usernames for the copy now configured in localsecrets.
+
+Fix for OpasDataLoader
+    For the issue_updates output, escape fields with potential entities in the citation used for articles.
+
+2021.0407.3.Beta (library update)
+    - Update lxml to 4.6.3 per dependabot recommendation and security concern
+
+2021.0407.2.Beta
+    - Add symbol to control number of updated Solr records to compare to the articleTracker database to find new issues.
+    - Leftover print for debugging changed to logger.debug.
+
+2021.0407.1.Beta
+    - Fixed WhatsNew endpoint to return only previously "unseen" issues...necessary in cases where fixes have been applied to older issue articles.
+    - Fixed bug introduced into Reports endpoint with recent changes to opasCentralDBLib fetch call.
+
+Config and Test Changes
+
+    - Updated X_FORWARDED_FOR because of load balancer issues with more common header naming...not using Gavant recommended variant
+    - Updated XForwarded Test, works again, but mainly because in order to work you have to pass in a valid IP with subscription access to the requested document.
+    - Limits the length of an incomplete tag being removed from the hitlist to 25 characters.  A longer incomplete tag will still show up.
+
+2021.0405.2.Beta
+    - Now fixing hitlist removing partial DOCTYPE
+    - Also removes leading spaces
+    - Also removes text up to > without a < preceeding it.  We need to watch this one...could be a problem if the hit text containst the symbol > as greater than
+    - If there's a problem doing the above subs, it skips that item.
+
+2021.0405.1.Beta
+    Fixed query parser in examining outer paren matching.
+
+2021.0402.1.Beta
+    Smart and Fulltext search changes because too easy to misinterpret user intent.
+    - Booleans AND/OR/NOT must be uppercase except for Smartsearch, where lowercase and/or/not are only boolean if the string isn't quoted.  Would need to have them change the way Gavant submits the fields to allow it elsewhere.
+    - May be best to just instruct people to always use uppercase AND/OR not, or to use && ||.
+    - Can still use || or &&
+    - Used constants in smartsearch from opasConfig to allow fields to be configured easily and for code consistency.
+
+2021.0330.1.Beta
+    Updates to vol id regex in opasGenSupportLib to allow volume ID recognition.  Changes to deal with longer journal codes and suffix range expansion.
+
+Debugging Code Added
+    Some debugging logging statements monitoring why S3 returns 13000 item in  https://s3.console.aws.amazon.com/s3/buckets/pep-web-expert-pick-images?region=us-east-1&tab=objects when there should only be 71, and other apps seem to see 71
+
+2021.0325.1.Beta
+    Fixed error in design of new /Documents/Image return when download query param =2.  It only returned the document id, but didn't return the image id.  Now it returns both per model GraphicItem which is returned as a dict/json.
+
+2021.0324.1.Beta again, test update
+    Just a test update.
+
+Update opasDataLoader.py
+    - Added --seed option to produce a different random suffix to the filenames created if multiple runs are done at once.
+    - Really, for the best result, for PEP-Current, you only want to run one instance at a time, since then only a single update file will be produced.
+    - If you omit the --seed option, it will create the time based seed during the file processing run, really reducing the chance that two simultaneous runs will have the same seed.
+
+2021.0324.1.Beta
+    - Add a third download option (2) for the /Documents/Image call to return the articleID
+    - It doesn't check though to see if the articleID is valid (some images are numbered per the page number, not the starting page number.  Perhaps we can just take those out, or hand pick images better.
+
+2021.0323.2.Beta
+    - Added temporary S3 constant bucket name exceptions  sitemap and s3_image_expert_picks_path folder exception while waiting for AWS changes
+    - sitemaps should not work on AWS anymore because of S3 until I add code to write to s3 specifically.
+
+2021.0323.1.Beta
+    - Now Expert Pick of the Day images can be retrieved using Documenta/Image with an ID of *.  The first call of the day will pick the new image randomly, and subsequent calls will return the same one.  Note the new localhost constant pointing to a s3 folder with the EPOTD images.
+    - Localhost now has constants to point to the Sitemap folder.  In this version S3 will not work (a relative version is used).  The next version will add S3 support.
+    - Added german and italian client configs for push to production
+
+2021.0322.1.Beta
+    - Local secrets updated, should now be ok to remove extra symbol definitions
+    - Expand json when saving to table in opascentrallib, at least for now, to help see problems and edit when needed.
+
+2021.0319.1.Beta
+    - Add header and footer tagging to generated PDFs, but they don't always fall in good positions--needs more work
+    - Fix output routines to use temp folder
+    - Add a new utility program to copy client configuration settings from stage to production.  Required changes to opasCentralDBLib to copy individual settings and to support opening both Stage and Production at the same time to do the copy.  Replaces the entry on Production, but creates a backup copy of the record it replaces with configName .bak.{datetime}.  This only happens if the mode is to replace the record rather than insert.
+
+Update requirements.txt
+    Pil needed update due to DOS security issue
+    Tried a few others, more needed later but I don't want to take chances at the start of Beta 1
+
+2021.0316.1.Beta
+    - fix outdated lib reference to database_term_counts in main.py
+
+Update .gitignore
+    Ignore generated file sitemapindex
+
+2021.0314.1.Beta Update ExtendedSearch for pySolr and generalize
+    Now ExtendedSearch is a direct path to Solr.  Full-text in pepwebdocs however, is restricted (only excerpts will return).
+
+Change Extended Search to Solr passthrough
+    with security.  Old system still in place in this rev, but overrriden.
+
+2021.0312.1.Beta - Adjust Header/Footers on PDFOrig
+    - Depending on page size, header placement is inconsistent (sometimes not shown)
+    - Footer seems more reliable, so use both, the same, so at least one is on there!
+    - All tests passed on local development databases
+
+2021.0311.2.Alpha
+    - Fix for S3 online (still need to check if it works online!)
+    - Add session_info based username to stamped header on download originals
+
+Update opasPDFStampCpyrght.py
+    Add some try/except/else to see why copyright is not being added to download Original PDFs when on Stage.
+
+2021.0311.1.Alpha
+    - Added Copyright header/footer to PDFOriginal downloads.
+    - Still to do: Need to add copyright page...defer to later since I was having trouble getting this working and there are a lot of other things to do.
+
+2021.0308.1.Alpha
+    - Fixed return of more than 100 volumes for /v2/Metadata/Volumes.  The server wasn't setting a facet limit (used to get years from actual data), but the default is 200 if you don't set it.  Set it to 1000.  That covers the server for another 880 years.
+    Resolves issue #95
+
+2021.0306.1.Alpha
+    - Fix PUT response per , upon create resource (record), return 201 as before, but if it exists, return 200.
+    - POST as before returns 201 on create, and 409 if resource already exists.
+    - Checked through RFC 7231 and a number of discussions since there's disagreement on the 409.  Settled as it is.
+    - Fixed doctests in opasCentralDBLib and a bit of extra code removal/cleanup
+
+2021.0305.1.Alpha
+    - Missed test file in last update
+
+2021.0305.1.Alpha
+    - Finish mods to minimize and isolate use of solrpy; needed to update auth core load routines for solrpy
+    - Fix to handle "special" document ids, like NP document IDs
+    - Search fix to return next group in set if startat and sort is used
+    - New sitemap generating endpoint and functions (preliminary)
+
+2021.0301.2.Alpha
+    - Resolve reference in opasCoreConfig that was erroring on builds with passwords on (didn't occur locally because solr passwords not needed)
+    - more cleanup of commented code relating to isolation of Solrpy to one module
+
+2021.0301.1.Alpha
+    Changed method of inclusion for new opasSolrPyLib finding the configLib, from using system path to hierarchical naming.
+
+2021.0226.1.Alpha
+    - Fixed return of TranslationSet field; it was returning full Documents model before, but it really should just be returning a list of documentListItems.
+    - SpecialOptions can still be used to request translationSet, but I also added a translations query parameter to /v2/Documents/Document
+    - Working to remove last uses of solrpy; use pysolr instead.  But note that get_term_count_list does not accept wildcards if I use pysolr.
+    - /v2/Database/TermCounts/ now defaults to using pysolr.  But if you specify the new query parameter method=1, then it uses solrpy and takes wildcards.  Eventually, we may opt to drop solrpy.  In anticipation of this, I moved solrpy based routines/support to its own module: OpasSolrPyLib..py to make this an easy option
+
+Remove api url references from comments
+    - Remove api url references from comments per dependabot warnng
+
+2021.0224.1.Alpha
+    - Removed commented code from APISupportLib which was previously moved into opasPySupportLib
+    - Removed convenience endpoint SearchParagraphs, less useful now (at least to PEP), but in any case its not needed, same can be done in Search.  Changed the test for that (TestParagraphs) to just Search and it worked otherwise, as is, proving this point.
+    - Removed commented out v1 endpoints in main.py
+    - Reduced INFO logging, setting to DEBUG instead
+    - Updated test data checks after finally removing stop words from the local solr database--that was causing comparison issues (and test issues) when checking the online version)
+
+2021.0220.1.Alpha (Labeling)
+    Version labeling for GIT only update...last update was same otherwise.
+
+Update main.py
+    - Preliminary move of the Reports endpoint to /v2/Admin/Reports.  Both /v2/Reports and /v2/Admin/Reports work in this version, but the former is now deprecated and will be removed soon.
+    - Eliminated the "In Development" category.  Refer to the individual functions to see what's still considered "in development
+    - Restored response_model to @app declarations for TermCounts, AdvancedSearch, SearchParagraphs, SmartSearch, MoreLikeThis.  Need to watch it doesn't slow down TermCounts (since now Pydantic will validate).  But I think it's helpful to have return model listed in @app.
+    - All tests passed on local server (some tests are data dependent)
+
+2021.0219.1.Alpha
+    - Fixed documentID recognition to include volume suffix "S".  It was just set as A-F, but supplement is S!
+    - Added error message to set_loglevel if an unknown string version of a log level is input
+    - changed /v2/admin/loglevel to a put operation since it changes the loglevel and is itempotent.
+    - In main.py, updates to in-line documentation including text a main part of which is what shows in the interactive docs for the server.  Still more to do!
+    - Updates to opasFileSupport
+    - added routines to create, delete and rename files using FlexFileSystem (testFlexFileSystem)
+       - moved doctests in to unittest
+       - added pseudocodey type python framework routine to illustrate build control (opasBuildControl.py)
+
+2021.0216.1.Alpha
+    - Deal with defaults for data coming back from PaDS., since Pydantic doesn't accept None from the database, so we shouldn't store those there.  So set default for UserName and UserType when they come from PaDS as None.  Others are defaulted elsewhere.
+
+2021.0215.1.Alpha - SmartSearch update / Schema Update
+    1) Smartsearch update which wasn't catching name/date type hits as it was supposed to
+    2) Update to schema to record all session data
+
+2021.0213.3.Alpha - Update Tests
+    Updated tests to reflect that paratext is only valid now for SE/GW (just because that's what we index now).  Many tests were involved since many involved parasearching.
+
+2021.0213.2.Alpha - Incorporate the security fixes from the dependabot pull requests
+    They are all based on Master, and I work from stage, so I've done them manually.
+
+Client App Config management enchanced to allow multiple configuration options at once
+    Now config body is a models.ClientConfigList, and although each models.ClientConfigItem is stored separately, they can be saved, updated, deleted, or fetched in multiples, per request of the initial client developers.
+
+opasDataLoader Ver. 2021.0211.1
+    - Add DATA_UPDATE_PREPUBLICATION_CODES_TO_IGNORE to indicate codes for which NOT to list updated issues/data.  This is necessary during the update cycles for any journals being added for the next publication period in the fall and winter.
+
+2021.0205.1 opasDataUpdateStat
+    - Logging change to follow debug level...but this is not the reason for so many log entries, at least when testing from here.
+    - (In opasDataLoader, just change a comment)
+
+opasDataUpdateStat 2021.0204.1
+    - Optimize speed by avoiding updating records which didn't change.
+    - Added more progress indicators
+
+OpasDataLoader - 2021.0203.2
+     - New command line option: --include_paras turns on (what was default before) storing paragraph level data.  With this defaulted to off, only src_codes which are configured in loaderConfig.py to be used will be stored. For PEP this currently only includes GW and SE, and mainly to use the concordance feature, e.g. to see the equivalent paragraph in the other document. Because paras are no longer stored by default, you should first update any existing Solr database usnig --resetcores to remove the old para items (or with a fresh, empty solr database).
+    - Improved front-end status messages outlining options selected, before confirmation check (only confirmed if --nocheck is not specified)
+
+opasDataLoader - 2021.0203.1
+    Forgot to save main module with new version number before pushing to git.
+
+OpasDataLoader 2021.0203.1
+    - New table to keep track of IDs that were already seen, populated or updated at any build type.  Table should be persistent/permanent.  The purpose is to be able to recognize any NEW IDs, so the new issue notification can be generated with only files NEVER SEEN BEFORE, as done by GVPi in the "old" system.
+    - Fixed a bug with the generated list--when most XML entities were flattened to unicode, so were special HTML/XML chars in the text itself like amp, gt, lt.  Now these are reencodeed in the otherwise plain text XML, at least in titles now in the citeasxml text.
+
+OpasDataLoader 2021.0202.1
+    - Fixed bug in load process for glossary_group_terms which was removing spaces from the terms when "cleaning them up"!  That should fix the glossary term listings in the client.
+    - The schema change in the last build--which adds the filtering to the indexing process, should not be necessary, but shouldn't be a problem either.  So leaving it for now.
+
+OpasDataLoader - 2021.02.01.1
+    - change to index for string_ci, to see if that helps break up glossary terms for facets.  This has not been tested yet, so is experimental
+    - resetcore now clears the api_articles and api_biblio tables because they have old data that's messing up statistics.
+
+2021.0201.1.Alpha
+    - Added tests in testAPIMetadata for video sources, and an extra test for listing the volume contents both via smarttext and via more specific query parameters
+    - Fixed a shortcoming in smarttext which expected sourcecodes to be 9 or less characters: some of the video codes violate that with as many as 12 chars (PEPTOPAUTHVS).  However, advised clien developers to use the non-smarttext method for listing articles for a given sourcecode and volume, since search has specific parameters for these (and should be more future-proof and a bit quicker).
+    - test for long sourcecode placed in testSearch.py.
+
+2021.0129.1.Alpha
+    Update testGetAbstracts.py to test for logged in abstract access updating pdfOriginalAvailable.  Note this is only set if ONE ABSTRACT is returned.
+
+Update to use configurable PaDS Location
+    IMPORTANT - Requires new values in Localsecrets
+    PDF_ORIGINALS_PATH = (should already be there for S3)
+    PDF_ORIGINALS_EXTENSION = ".pdf"
+    PADS_BASE_URL = (depends on platform)
+
+2021.0127.1.Alpha - Test update
+    Fix to test_1b_get_glossary_endpoint_GROUP test, which needs to be based on the recordperterm=True setting, bringing back a record for each term in the group or groups.
+
+2021.0127.1.Alpha (test update only)
+    Just updated the argument in the new test_0_fileexists test which was calling opasFileSupport.file_exists without the ext parameter which is now required.
+
+2021.0127.1.Alpha
+    - Change the way Glossary with the Groups argument works.  documents_glossary_term now includes a recordperterm arg which means only one record per glossary group will be returned, making the term info returned incomplete, but the xml will still contain the whole group.  This removes an issue for a client when multiple terms from the same group are returned, which happens whenever the term is a member of the group, and not the main group name.  But in another change, first the call to fetch the glossary group tries the exact group term, then it tries the more broad individual group name terms (group_name_terms).  So if the more precise, single response entry is there, it's returned, otherwise, it expands, which would normally return muliple documentListItems per group (which caused problems for the current Gavant client).
+    - Added pdfOriginalAvailable field to the documentListItem returned in /v2/Documents/Document fetch--but only if the user is authorized to view the document (the information is valid either way, but it's more optimum not to check when the user is not authorized.)
+
+2021.0125.1.Alpha
+    - Fix test for counts that have changed with updated data
+    - Official "2021.0125.1.Alpha", the last upload wasn't so labeled, but the code here is the same other than the one test, testSearchSyntax
+    - Added docyymentation, DT's verification aka instructions for words that can be unlinked from the glossary. (single words ignored.txt, any with XXX can be ignored).
+    All tests PASS, my local test database
+
+2021.0115.1.Alpha
+    username and user_type in session info coming back Null/None from check into PaDS, causing Pydantic to produce a validatation error, which is now producing an error in the WhoAmI call (and maybe others).  Unit Test "TestStatus" which has worked for many versions was now failing...fixed to force non-None when calling PaDS wrapper/defaults, so that should address the problem.
+
+2021.01.21.2 - Error recovery
+    Turned on resolve entities, but there shouldn't be entities to resolve.  The problem was in the DTD where I had turned off charents so datamsng was not supplied.  When there's an entity error, lxml apparently doesn't translate ANY entities, so any file that had this missing entity wasn't having entities converted to UTF8.  recovery in the parser is not set to true, so it doesn't exit, and will try to recover.  And while I have removed/fixed instances with datamsng, I will turn the entity back on in the DTD just in case it ever appears again...that was a hard one to figure out!
+
+opasDataLoader 2021.01.21.1
+    A named entity &commat; seen in the generated XML and causing an error with fromstring...a quick fix was to turn off named entity parsing in fromstring by adding a parser with argument resolve_entities=False
+
+2021.0115.1.Alpha
+    - Documents/Document now parses search parameter better.
+
+Unused Constant Definitions
+    Commented out some unused constants in opasConfig.py
+
+Corrected SE Logo per bug report
+    Psychological was missing from the title.
+
+**2021.0113.2.Alpha**
+- Fix previous search recognition for document viewing
+- Lots of rearranging of document return functionality so we can work on the XML document to improve the hit markup, THEN we convert to other formats.
+
+**2021.0112.2.Alpha**
+- add 'a' to nuisance list
+- version number stays the same 2021.0112.2.Alpha
+- Add removal of nuisance stop words from hits in document; add test to check
+
+**2021.0112.1.Alpha**
+- Fixed issue with Document/Abstract call related to the new DocumentID routine, namely when the DocumentID is incomplete, it needed to use the partial ID instead to bring back multiple abstracts.
+- Moved the code adding the Solr return fields for abstract and full-text to search_text_qs. Search_text previously added the abstract fields via parse_to_query_spec, but that isn't always called, so in some cases, abstracts weren't being returned when they should. Since search_text calls search_text_qs, the addition of the fields to the solr return list are done there instead.
+
+**Update opasDataLoader.py**
+- OpasDataLoader change to allow the log of data updates to be placed in a configurable location. Also includes a temp exception for handling it until the variable is added to localsecrets.
+
+**2021.0109.1.Alpha**
+- Finalize and test implementation of documentID class to check and normalize document IDs. So far used only in document/document and document/abstracts endpoints.
+- Remove some commented out, unused routines...left stubs though to help with redicscovery if they are needed later.
+- updated copyright dates
+- updated tests where move into 2021 changed data return (mostly having to do with cited within 5 year periods. All tests pass.
+
+**2021.0108.1.Alpha**
+- Finished coding of opasgenlib DocumentID class, in order to do a bit of normalization on a DocumentID (locator). Now it accepts less than 4 digits for the page number, and also for volume number, and adds a variant to the page number if needed.
+
+**2021.0104.2.Alpha**
+- Effectively removed all stop words from the docs database, except for "a", just to have one in the file, and because a is a very poor search word! Must fully reindex to be in effect.
+- fixed it so most cited period is in FULL years (otherwise, 1 year period on Jan 5 means only Jan 1-5). Fixed text description of most cited period.
+- Concordance paragraph limitation was set to 1, incorrectly. Changed to 10 (should cover it, but may need to expand more), and there was other code working with only the first match, which was incorrect and thus removed.
+- Added new concordance tests, including one which has a list of rx's.
+- Cleaned up some naming for consistency some parameter ordering for clarity and consistency.
+
+**2021.0104.1.Alpha**
+- Fix regex error in concordance code.
+
+**2020.1230.1.Alpha**
+- art_year was not in the field list in database_get_whats_new, so it was returning None, which was exposed in the client user interface in whats_new. Fixed.
+
+**2020.1220.1.Alpha**
+- Logging of Alpha X_Forwarded_For for diagnostics
+- Noted that client is using parascope, but not with paratext. This is incorrect and was causing a problem stemming from variable renamng...so restored the parameter naming in parse_search_query_parameters to match endpoint names, since args can be passed in dynamically. Specifically, para_textsearch to paratext, and para_scope to parascope.
+
+**2020.1219.1.Alpha**
+- Fixed default sort order for video listing. Note that sorting by title or art_title doesn't work, you need to sort by a string field, like title_str.
+
+**2020.1216.2.Alpha**
+- Now passing through X_Forwarded_For in PaDS /v1/Authenticate/IP/ calls as well, if it's provided by the caller to Opas
+
+**2020.1215.1.Alpha**
+- If client supplies X-Forwarded-For in header, it's passed verbatim to security system (PaDS for access checks). This permits authentication by the user's IP.
+
+**2020.1213.1.Alpha**
+- Test enhancements and additions
+- More Logging improvements
+
+**2020.1210.1.Alpha**
+- Accept lists or Boolean OR of ranges for citecount and viewcount parameters, which was done to allow the faceting options to be clicked and narrow the range. This is not particularly useful in that context, but it is nice to see the faceted ranges, and for consistency, the checkbox limitation should be allowed.
+- Updated bat file for core configuration schema updates to eliminate drive switching/dependence.
+
+**2020.1209.2.Alpha**
+- Changed the viewcount parameter in all routines other than mostviewed (which goes to the RDS database) to allow range syntax, like used with citecount (except the optional period names are different).
+
+**opasDataLoader ver. 2020.12.08.1**
+- forgot on last push to update version number
+- fixed conf.replace_schema.bat's to stay in local folder to update schema.xml
+
+**2020.1209.1.Alpha**
+- Added exception logging and handling to pySolr query in opasAPISupportLib.documents_get_glossary_entry()
+
+**opasDataLoader ver. 2020.12.08.1**
+- Now includes articles in the updated_issues file, and includes and ID for each so they can be easily linked in the email.
+
+**2020.1208.1.Alpha**
+- Fix problem where deleting field was not error trappped properly, causing a bug/problem for the client when calling.
+- Added first pass at a test file -- testSearchBooleans -- for checking boolean results logically by results.
+
+**OpasDataLoader ver. 2020.12.08**
+- Fixed art_graphic_list in schema to index=true so it can be searched. Main reason for this update.
+- Start of code to produce an updated_issues file updated_issues(datetime).xml if there are updates, so an issue list can be emailed to people on the notification list. But still TODO: the file should include the individual file biblio entries, so the process on the server can easily create a file from it and a template to produce the detailed update report we get now.
+Added now though so we can run a full build to update the data files for the . The update run will be quicker.for just testing the update file creation.
+
+**2020.1203.1.Alpha**
+- Fixed it so that a /Documents/Document request returns data even when the documentID provided doesn't match the search request sent in the search query parameter...previously it returned an error. But in fact, the document exists, the only problem with a non-matching search is that you will get no hits and no hit markup. Previously, this returned an error. Now, it just returns a document without hit markup.
+
+**2020.1202.1**
+- Fix search args to allow Boolean logic, where it doesn't work currently because the client is wrapping the args in proximity
+- fixed limit that was too small for the field name (recognizing it) in smartsearch
+- fixed loading code in dealing with a author who has a first name only
+- allow - at the start of a field name in smartsearch, for negation, e.g., -art_sourcetitlefull:* returns any doc without data in that field. There are currently two such records.
+- set code to rename abstract param in search= parameter of document fetch to map to abstract_requested in parse_search_query_parameters (could have renamed abstract_requested throughout to match endpoint abstract params, but I think the shorter name is confusing in purpose, though better for the endpoints.)
+- shortened result smartsearch labels, so they display better in client
+- Added a new test for get document with hits with params to match the url presented by Gavant for client development, to ensure that it works.
+- changed base_plus_endpoint_encoded in unittestconfig to allow a different base to be specified (optional parameter 2)
+
+**2020.1201.2.Alpha** and **2020.1201.2.Alpha**
+- multiple author smartsearch only triggered if first letter of search is uppercase
+- removed more debugging/tracing print statements
+- dropped pysolr from version name, not needed anymore to show diff
+- Removed restriction on query length, in anticipation of client fix to sending partial requests
+- Fixed issue in opasDataLoader where in an exception, an uninitialized variable was in a log statement...(uninit'd because of the exception.
+- Added field to query in test suite so fulltext1 was searching body_xml just as smartsearch does by default.
+
+**2020.1130.1**
+- Fixed boolean searching in fulltext and improved it in smarttext
+- booleans included in proximity sim quotes in fulltext now are executed as booleans, proximity is removed
+- moved smart search functions around for most logical organization
+- updated tests
+- difference between smarttext and fulltext is the latter uses text and the other article body when no field is specified.
 
 **Corrected SE Logo per bug report**
 - Psychological was missing from the title.
