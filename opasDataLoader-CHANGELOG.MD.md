@@ -5,7 +5,7 @@
 Note that the OpenPubArchive Server code change log is here: https://github.com/Psychoanalytic-Electronic-Publishing/OpenPubArchive-Content-Server/wiki/OpenPubArchive-Content-Server-CHANGELOG.md)
 
 **In Progress** opasDataLoader/solrXMLWebLoad changes
-- TBD
+ - Further change logging is integrated with the OpenPubArchive-Content-Server Change log (still labeled as opasDataLoader)
 
 **2020.1112**
 - Add fields to PEPWebGlossary schema (group_name_terms and term_terms) to allow better search since otherwise search is restrictive (main fields are string, good for exact match and wildcards only).  These are text fields.
