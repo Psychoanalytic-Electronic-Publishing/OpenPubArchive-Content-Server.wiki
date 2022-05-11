@@ -137,7 +137,121 @@ Turn off most print logging
 2022.0209/v2.1.130 
 - Change some of the new tracing messages to DEBUG only
 
+2022.0209/v2.1.129 
 
+- Admin flag wasn't being saved to db anymore (was before).  Fixed, if the userType matches the ADMIN_TYPE
+- get_session_info moved to opasDocPermissions and rewritten to better deal with the various session info sources.
+- Test IDs don't seem to be configured to test IJPOpen so those tests are commented out for now in testAccessMessages
+- Added testSessionLoginStates to verify documents are available when logged in and in abstract only form when logged out
+- Fixed testsWithoutClientSessionInfo to correctly test for bad client info (must be a number or it gets an error from the FastAPI library (or Python) rather than the prescribed error.
+
+2022.0208/v2.1.128 Intermediate (unfinshed edits) 
+- Fix save user profile.  Update call, left over syntax from last MySQL library.  The current library does not return success in the cursor Execute.  You have to subsequently test rowcount instead.  This was causing extra calls to PaDS
+- Session saves were having a problem on my local test machine due to the Z in the time format str.  Solr needs the Z in the format, the DB not, so separated them in OpasConfig.
+- in get_authserver_session_info the pads_session_info argument is used to allow login from the API, but for othr calls when it was None, it was causing extra calls to Pads.
+ 
+2022.0205/v2.1.127 - Remove punctuation in phrase search 
+- Punctuation throws off phrase search in (in quoted ~25 paragraph search form) , and can cause Solr to generate errors.  Added code to selectively remove punctuation.
+ 
+2022.0204/v2.1.126 Removed 6 sql view tests (views unused by app) 
+- Added meta_xml back into model returns with art_info xml, not important for most documents but important for IJPOpen.
+- Cleaned up mysql view (table) tests to comment out views which are no longer used or needed and cleaned them out of the MySQL schema as well.
+- Added vw_api_productbase_instance_counts to the compare tables test as part of the test of synchronization of the various platforms the server is pushed to (local develop, remote develop, stage, production)
+- Cleaned up just a few comments in opasCentralDBLib, opasDataUpdateStat and main.py
+- Commented out class UserSubscriptions since it's not used anymore
+ 
+Update opasSolrLoadSupport.py 
+For loading data set default for src_code_active to 0 rather than None
+ 
+2022.0124/v2.1.125 
+- Added control so we don't check OFFSITE articles/books with PaDS.  None of them are allowed.  Configure this via opasConfig constant NO_OFFSITE_DOCUMENT_ACCESS_CHECKS = True # set to false if the server should check with PaDS for offsite documents
+- Allow simple wildcards to be used with the metadata calls via parameter sourcecode to bring a set of matching sourcecode records.
+- Added tests to check the critical active value in the api_productbase table against the local database as a precaution before pushing the table.
+
+2022.0123/v2.1.124 
+- included art_sourcecode in return field list for prep_document_download; needed as part of the permissions check (which caused an error when converting IJPOpen).  Then changed instead to use one of the opasConfig standard field sets to replace the list using the standard used other places in the server.
+- In opasSolrLoadSupport, fixed message for offsite articles to include xml compatible links (was using html links which were wrong in the xml context)
+added plain "section" as a better use key to search section names in schemaMap
+- Removed square brackets from smartSearch searches which aren't using TO, that's the key to SOLR syntax.  Otherwise, there's an error (and Solr doesn't search for brackets anyway)  Resolved server issue #129
+- modified pepkbd3-html to handle titles with subtagging as binc to resolve issue #128
+- Better error trapping in RelatedToThis endpoint (added while diagnosing client issue, where they were sending the artqual data rather than the main article data
+- Added test for smartSearch with brackets
+- Removed brackets in expected result in testStandaloneSearchFunctions
+ 
+2022.0123/v2.1.122 
+Fix type error if there's no pgrg in data record, like SE.000 or GW.000, which returned no records before.
+ 
+2022.0123/v2.1.121 
+Additional Logging in metadata_get_contents for type error
+ 
+2022.0122/v2.1.120 
+Book pub_year for booklist reintroduced via meta return data
+Added pub_year back in opasAPISupportLib, client uses this field for book list year info in left sidebar.  Caught during QA!
+ 
+2022.0121/v2.1.119 
+- Fix issue with new active levels expanding beyond 0 and 1, where 2 is future.
+- Add test for journal/video/book counts
+- make text clearer in status statistics
+ 
+2022.0120/v2.1.118" 
+- Add "art_sourcecode_active" to the schema to better handle PEPFuture.  Instead of just value 1 active and 0 nonactive, we will also use 2 for PEPFuture.
+- Change info in status return to provide a better more accurate list of journals, with the new art_sourcecode_active allowing it to reject future journals from the listing.
+- Can't run local tests because local database is reloading.
+- session_id added to serverStatusItem to report in reply
+ 
+2022.0118/v2.1.117 
+- Added message to log if whatsnewdb query/call returns no records.
+- Added opasConfig JOURNALNEWFLAG to allow us to add text like "*New* " to the beginning of the journal name in the productbase, and have it removed from the source info when the data is LOADED to Solr.  That way it appears in the journal list but not elsewhere.
+- Message adjustment for IJPOPEN (handled as a subcategory now of Special)
+- Fixed some tests to produce clearer results.
+ 
+2022.0117/v2.1.116 
+- Fix error message for trying to download a restricted document (still can occur when the API is called directly; otherwise the client restricts directly)
+ 
+2022.0117/v2.1.115 CSS Styles 
+Changed quote and h6 from "small" to medium and smaller respectively.  Small is really really small.
+ 
+2022.0116/v2.1.116 
+- Added tests to help validate error messages.  Still needs manual inspection but much easier.  And all classes of users tested.
+- moved sourceDB to opasProductLib
+- Added more equivalences to schemaMap:
+   - graphic
+   - source_title
+- Added more field2user equivalences.  More needed
+ 
+2022.0113/v2.1.111 IJPOPEN 
+- Add special handling for IJPOpen
+- Message changes
+- Cleanup more unused imports
+ 
+Add Database Compare Utility 
+The database compare utility runs as a unit test making sure the tables used for product and other setup are the same among the localhost, Development, Staging, and Production databases.
+- Also: IJPOpen banner changed to indicate review status of articles.  Will likely change again.
+ 
+Merge pull request #144 from Psychoanalytic-Electronic-Publishing/feature/tp69439-nginx-timeout
+Updated nginx timeout
+  
+Merge pull request #111 from Psychoanalytic-Electronic-Publishing/feature/tp68021-fix-lib-upgrades
+Removed undesirable pip upgrade in Dockerfile
+  
+Update testAdminReports.py 
+Label the two sorts in the results of Test6 (like PaDS.
+ 
+2022.0105/v2.1.110 
+Title/Description string cleanup
+ 
+2022.0104/v2.1.109 
+- Change includenonloggedin to loggedinrecords in the admin/reports endpoint.  Since logged in and nonlogged in are now separate tables, this boolean, defaulting to True, can be set to False to return non-logged-in records.  Previously, it was include nonloggedin which used a union of the two tables, but that's too much data for the query so these are now orthogonal.
+ 
+Updated nginx and gunicorn timeout
+@lhorne-gavant
+lhorne-gavant committed on Jan 5
+ 
+2022.0103/v2.1.108 
+Session report endpoints update:
+- Allow more flexible startdate and enddate
+- Update tests for this
+- Use two different views for ASC and DESC sorts in in order to optimize the query using USE INDEX ( `fk_last_update` ) and built in order by.  This doesn't seem to work as well when the sort is added to a view.  That may not hold in the long term...but for now.
 
 
 
