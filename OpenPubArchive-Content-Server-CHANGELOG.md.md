@@ -209,7 +209,7 @@ Added pub_year back in opasAPISupportLib, client uses this field for book list y
 - Fix error message for trying to download a restricted document (still can occur when the API is called directly; otherwise the client restricts directly)
  
 2022.0117/v2.1.115 CSS Styles 
-Changed quote and h6 from "small" to medium and smaller respectively.  Small is really really small.
+- Changed quote and h6 from "small" to medium and smaller respectively.  Small is really really small.
  
 2022.0116/v2.1.116 
 - Added tests to help validate error messages.  Still needs manual inspection but much easier.  And all classes of users tested.
@@ -225,27 +225,25 @@ Changed quote and h6 from "small" to medium and smaller respectively.  Small is 
 - Cleanup more unused imports
  
 Add Database Compare Utility 
-The database compare utility runs as a unit test making sure the tables used for product and other setup are the same among the localhost, Development, Staging, and Production databases.
+- The database compare utility runs as a unit test making sure the tables used for product and other setup are the same among the localhost, Development, Staging, and Production databases.
 - Also: IJPOpen banner changed to indicate review status of articles.  Will likely change again.
  
 Merge pull request #144 from Psychoanalytic-Electronic-Publishing/feature/tp69439-nginx-timeout
-Updated nginx timeout
+ - Updated nginx timeout
   
 Merge pull request #111 from Psychoanalytic-Electronic-Publishing/feature/tp68021-fix-lib-upgrades
-Removed undesirable pip upgrade in Dockerfile
+ - Removed undesirable pip upgrade in Dockerfile
   
 Update testAdminReports.py 
-Label the two sorts in the results of Test6 (like PaDS.
+ - Label the two sorts in the results of Test6 (like PaDS.
  
 2022.0105/v2.1.110 
-Title/Description string cleanup
+ - Title/Description string cleanup
  
 2022.0104/v2.1.109 
 - Change includenonloggedin to loggedinrecords in the admin/reports endpoint.  Since logged in and nonlogged in are now separate tables, this boolean, defaulting to True, can be set to False to return non-logged-in records.  Previously, it was include nonloggedin which used a union of the two tables, but that's too much data for the query so these are now orthogonal.
  
 Updated nginx and gunicorn timeout
-@lhorne-gavant
-lhorne-gavant committed on Jan 5
  
 2022.0103/v2.1.108 
 Session report endpoints update:
@@ -253,11 +251,24 @@ Session report endpoints update:
 - Update tests for this
 - Use two different views for ASC and DESC sorts in in order to optimize the query using USE INDEX ( `fk_last_update` ) and built in order by.  This doesn't seem to work as well when the sort is added to a view.  That may not hold in the long term...but for now.
 
+2021.1220/v2.1.104 
+- Fixed return count issue with WhatsNew list queuing.
+- Updated related tests to better test queing.
+ 
+2021.1217/v2.1.103 
+- Block HumanNames from parsing wildcards in name fields.
+- Added art_author_role_other to Solr authors database.  Authors were marked other but their roles were not spelled out there.
+- Added new roles to the DTD so "other" does not have to be used in these new cases.
 
+opasDataLoader: 2021.1215.2" 
+- Added art_newseclevel to schema and processing allow multilevel TOCs as per PSU
+ 
+OpasDataLoader 2021.1215.1 
+- Fix error handling new set field type for SourceInfoDB field product_type (comes from RDS, field type comes in as set).  Was using pop but that removed the data.  Changed to next(iter(product_type)) which gets the data and leaves it in the field.
 
 2021.0611/v2.1.14
-    Was updating per security recommendations but that exposed incompatibilities in libraries.  Had to revert urllib.  The others look ok.
-    - updated schema documentation
+- Was updating per security recommendations but that exposed incompatibilities in libraries.  Had to revert urllib.  The others look ok.
+- updated schema documentation
 
 2021.0610/v2.1.13
     - Build with library updates per Dependabot
