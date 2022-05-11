@@ -1,6 +1,63 @@
 ## Running Changelog of the OPAS server Code
 (maintained at https://github.com/Psychoanalytic-Electronic-Publishing/OpenPubArchive-Content-Server/wiki/CHANGELOG.md)
 
+## Running Changelog of the OPAS server Code
+(maintained at https://github.com/Psychoanalytic-Electronic-Publishing/OpenPubArchive-Content-Server/wiki/CHANGELOG.md)
+
+2022.0510/v2.1.154
+ * Updates to style sheet for PDF/ePub generation
+ * Update pyPDF version used by Pisa for dependabot alert
+ * Remove pisa debug logging
+
+2022.0510/v2.1.153
+- XSLT changes to resolve problems with paragraphs nested within a paragraph if there are footnotes.  This was causing the paragraph after the page break to be outside the scope of a para and thus formatted incorrectly.
+
+2022.0509/v2.1.152 
+- Try 2 with a different font and css linking approach to PDF generation.
+- Note there is a bug in Weasyprint I reported that will be fixed in one of the next two releases.
+ 
+2022.0426/v2.1.150 
+- Fixed styles for ePub and PDF output (using the new Weasyprint library). Harmonized and now they use the same style sheet.  (Still different XSLT files)
+- Fixed internal links so they work in both to point back to PEP-Web
+- Cleaned out extra unused files in the lib/style folder
+- Added non-breaking space to list construct where number is pre-keyed in the xml followed by a <tab> tag. (see xslt)
+- Weasyprint fails on some files...set up to fall back to xhtml2pdf on those.  Otherwise, Weasyprint seems to work better and has no problem with the graphic file names
+
+2022.0425/v2.1.149 
+- Based on logged errors from users searches, I've removed punctuation from the query submitted to Solr for word or term or title searches.  Solr chokes on / and likely will on other punctuation.
+ 
+2022.0422/v2.1.148 
+* OpasDataLoader
+   - Workaround to remove redundant newsecnms
+* Server (still under test)
+   - Switch to WeasyPrint for PDF generation
+   - Need to check on ANIJP-CHI to see if this still works since it used a special font.
+* Style sheet changes
+   - removed extra () around bibyear
+   - removed roboto font for PDF generation code, doesn't work with weasyprint (or at least I could not get it to load them)
+ 
+2022.0419/v2.1.147 
+- Try PDF generation using weasyprint
+ 
+2022.0419/v2.1.145 For Testing PDF Export (image issues) 
+- Version to try  to test/diagnose image issues in html2pdf / pisa where it isn't loading banners or images in articles.
+ 
+2022.0415/v2.1.144 
+Add smart quote search handling to another smartsearch category (phrase without quotes)
+ 
+2022.0407/v2.1.142 
+- remove colons from quoted strings in solr searches, since solr thinks they are fields (e.g., WARNING Solr query: {!complexphrase}text:"Treating the untreatable? The biopsychosocial treatment of delusional disorder: a case study"~25 fields text Solr responded with an error (HTTP 400): [Reason: undefined field disorder]
+- Logging added with client-id/session id to catch whomever is generating image ids and calling the image download api
+- fixed get_client_id dependency function which was returning tuple instead of int
+- Added a fix/workaround for curly single quotes vs straight quotes (add_smart_quote_search since this affects searching for words with an apostrophe.  This fix is currently only applied to smartsearch.  A better fix is in the plans involving converting straight single quotes to curly ones on import. (or conversion).  Can be turned off in opasConfig using the switch SMARTQUOTE_EXTENSION
+- Added an error trap for the pydantic validation error being seen on Production for SessionInfo models in opasDocPermissions
+- Cleaned up (clarified) some error messages for logs
+- Corrected typo in reference to VIDEOSTREAM_CODES_ALL
+- Updated 2022-04-06 Dependabot alerts, Pillow to 9.0.1 (from 9.0.0)
+- Updateed paramiko to 2.10.1 from 2.7.1 in opasDataUpdateStat
+- improve reporting and testing options in compareTables and use this in testDatabaseCompare to detect DBs out of sync on local and AWS databases
+- Add tests for new smartquotes (curly apos) search feature
+
 2021.0611/v2.1.14
     Was updating per security recommendations but that exposed incompatibilities in libraries.  Had to revert urllib.  The others look ok.
     - updated schema documentation
