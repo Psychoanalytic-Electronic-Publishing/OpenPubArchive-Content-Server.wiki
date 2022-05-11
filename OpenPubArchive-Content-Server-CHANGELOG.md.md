@@ -1,9 +1,6 @@
 ## Running Changelog of the OPAS server Code
 (maintained at https://github.com/Psychoanalytic-Electronic-Publishing/OpenPubArchive-Content-Server/wiki/CHANGELOG.md)
 
-## Running Changelog of the OPAS server Code
-(maintained at https://github.com/Psychoanalytic-Electronic-Publishing/OpenPubArchive-Content-Server/wiki/CHANGELOG.md)
-
 2022.0510/v2.1.154
  * Updates to style sheet for PDF/ePub generation
  * Update pyPDF version used by Pisa for dependabot alert
@@ -57,6 +54,92 @@ Add smart quote search handling to another smartsearch category (phrase without 
 - Updateed paramiko to 2.10.1 from 2.7.1 in opasDataUpdateStat
 - improve reporting and testing options in compareTables and use this in testDatabaseCompare to detect DBs out of sync on local and AWS databases
 - Add tests for new smartquotes (curly apos) search feature
+
+2022.0330/v2.1.141 
+- Fixed incorrect constant pointing to message database.  ACCESS_LIMITED_REASON_OK_CURRENT_CONTENT = 1204 # "This current content is available for you to access." should have been set to 1210.
+ 
+2022.0328/v2.1.140 
+- utilityCompareTables enhanced for better difference information logging
+- testDatabaseCompare enhanced to use the above
+ 
+2022.0323/v2.1.139 
+- Remove new gathering of create time from S3 code.  There is no create time collected; so used modify time instead (even though redundant with that value).  This will fix issue where random image request by client generates an error, a side effect error of this new code where the error is specific to S3.
+- Changing debug levels dynamically through the API works, but info level was being polluted by too many opasCentralDBLib messages, from when the SQL library was an issue.  changed these to debug level.  May even want to comment them out later.
+- enhanced several debug log messages in opasGenSupportLib
+
+2022.0323/v2.1.138 
+- Problem on stage with * random image, added status message to stdout (error log) to see if it's the filename choice, and defaulted to the default image when there's a problem so the user doesn't get the bad request error should it happen again.  Meanwhile, this is for debugging.
+ 
+2022.0322/v2.1.137 
+- The artstat table for character counts has been added to the database
+- Four new views were added to the database to support the character count statistical reporting (vw_reports_charcounts, vw_reports_char_countsub_selectioncriteria, vw_reports_char_counts_by_jrnl_group,  and vw_reports_char_countsub_byjournalyear)
+- OpasDataLoader now supports the artstat table used for character count statistics which was done offline before (data processing/development machine) in first stage processing. Now it's part of every data load
+- The admin reports endpoint has been enhanced to support requesting the character counts as a report.
+- The rds database api_products table has been enhanced to include additional columns so the only PEP archive years are included, and the special grouping of some journals is automatically done.  Thus the report is fully automatic and updates each year without intervention, per the settings in the api_products table.
+- Commented out unused models in modelsOpasCentralPydantic.
+ 
+OpasDataLoader v2022.0315 
+- Removed code conditional preventing new files from being added to the tracker table (I did that to allow me to repeatedly test!  But it should have been removed.)
+- Added option to allow a path and filename for the whatsnew list
+- Added better messaging about whatsnew status.
+- Added a note to opasQueryHelper to remind how to find "bad" records in Solr (which happened on my local copy)
+ 
+OpasDataLoader Version 2022.0309 
+- Turn off print to stdout of update log (which was for debug)
+- Rename options variable storing whatanewdays for simplicity from options.get_updated_for_daysback  to options.daysback
+- Add clarifying comments for new option --whatsnewdays and --nofiles
+ 
+OpasDataLoader 2022.0302 - Added options to generate broader 'what's … 
+…been added' report via --whatsnewdays
+- Add books to ignore with new loader based what's been added report in DATA_UPDATE_PREPUBLICATION_CODES_TO_IGNORE
+- added documentRefXML which currently is the same as documentRefHTML but might be "expected" by developers looking for XML (even though the HTML is legal XML).  Just thought that would be clearer.
+- Problems with my local development.org domain, so added new one, development2.
+- changed a few test ranges to handle expanding database
+ 
+2022.0215/v2.1.136 
+Fixed missing declarations from the new module opasPySolrSearch.  Still only (except for one call) used from Sitemapper.
+Remove warning about sessions marked ended. Dominating logs. 
+- Set log level for warning about sessions already marked ended to info.  Lots of these, and they are dominating the log on production.
+ 
+2022.0215/v2.1.135 
+- Minor change: remove duplicate test_0_mostviewed_argument_robustness which was in two test files.
+- Separate out opasPySolrLib functions used by opasSiteMap; there seems to be a problem with imports (perhaps circularity?). When the caches use opasPySolrLib functions for search we get load errors: 2022-02-14 21:14:12 opasWhatsNewCache/load_whats_new(37): ERROR Error in database_whatsnew: module 'opasPySolrLib' has no attribute 'database_get_whats_new'. Raising HTTP_400_BAD_REQUEST.
+2022-02-14 21:14:12 opasCacheMostViewed/load_most_viewed(48): ERROR MostViewedError: Exception: module 'opasPySolrLib' has no attribute 'document_get_most_viewed'
+
+In this build, those are moved to new files:
+- opasCacheSupport now holds document_get_most_viewed
+- opasPySolrSearch now holds copies of the search functions from opasPySolrLib which were failing to load in the independent opasSiteMap.
+
+But they are still in opasPySolrLib for now, and used by the opasServer (e.g., main.py there.
+
+Next version will try those in the new location from the main, as long as the load problems (if from circularities) don't return.
+ 
+2022.0214/v2.1.134 
+-Eliminate unused imports
+-Watch for circular import references
+  - removed from whatsnewcache
+ 
+2022.0214/v2.1.133 
+- One small change from logging error to logging debug in get_download_filename because it's called from file_exists as a check, so an error isn't always something we want to log.
+- Other changes to tests to stop generating so much output from the tests since it really bogs down the test suite running, at least in WingPro.
+ 
+2022.0213/v2.1.132 
+Turn off most print logging
+ 
+2022.0211/v2.1.131 
+- Debugging / Tracing message update
+- Remove some commented data/code that's come of age to be finally removed for cleanup
+- Remove a duplicated sesction in localsecrets_fillin_and_change stub file
+- Remove some unused switches in opasConfig
+- added additonal PADS_INFO_TRACE prints to watch pads authentication parameters online while logging is still set to errors.
+- New test to completely simulate a report request from PaDS
+ 
+2022.0209/v2.1.130 
+- Change some of the new tracing messages to DEBUG only
+
+
+
+
 
 2021.0611/v2.1.14
     Was updating per security recommendations but that exposed incompatibilities in libraries.  Had to revert urllib.  The others look ok.
